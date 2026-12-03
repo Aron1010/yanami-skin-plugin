@@ -1,0 +1,679 @@
+{
+  "meta": {
+    "name": "八奈见杏菜 · DeepSeek Harness 4K",
+    "version": "1.0.0",
+    "defaultTheme": "06",
+    "platform": "DeepSeek Harness Desktop",
+    "framework": "Yanami Designer Editions v3"
+  },
+  "variants": {
+    "05": {
+      "id": "05",
+      "slug": "05-rainy-trench-coat",
+      "displayName": "雨后放学·透明伞风衣",
+      "appearance": "dark",
+      "heroAsset": "05-rainy-trench-coat-4k.jpg",
+      "sha256": "cab5ea5024ff6c262cec46369db9d15f2d9a15efb42ef31f186644a09368a4c8",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "雨后放学",
+      "copywriting": {
+        "emptyStateTitle": "雨停前，聊两句？",
+        "composerPlaceholder": "把想说的话留在伞下…"
+      },
+      "colors": {
+        "canvas": "#101B2A",
+        "sidebar": "#192839",
+        "input": "#192E42",
+        "bubble": "#243C52",
+        "ink": "#E8F5FD",
+        "muted": "#B6CFDE",
+        "accent": "#85D7FF",
+        "second": "#F7C06D",
+        "line": "#7191A3",
+        "code": "#0B1927",
+        "codeInk": "#C7EAFE",
+        "onAccent": "#102333"
+      },
+      "styleProfile": {
+        "preset": "rain-glint",
+        "fontRole": "sans",
+        "texture": "slanted-rain",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColorOverride": "var(--yn-line)",
+        "useGlassBlur": true,
+        "shadowStyle": "wet-glass",
+        "hoverShadow": "inset 0 1px 0 #FFFFFFA0, 0 6px 21px #07132280",
+        "focusShadow": "0 0 0 2px #85D7FF, 0 0 18px #85D7FF38",
+        "radius": "18px 5px 18px 5px",
+        "frameShadow": "inset 0 1px 0 #ECF9FF70, 0 6px 18px #06142160",
+        "sidebarTexture": "repeating-linear-gradient(111deg,transparent 0 28px,#ACDAF80B 29px,transparent 30px 46px)",
+        "sidebarRail": "linear-gradient(180deg,#769FB7,#A5DFFB 24%,#F7C06D 76%,#314957)",
+        "composerTrim": "linear-gradient(90deg,transparent,#99DBFF 26%,#F7C06D 68%,transparent) center bottom / 89% 2px no-repeat",
+        "thinkRule": "3px double var(--yn-accent)",
+        "codeRule": "1px solid var(--yn-line)",
+        "bubbleRadius": "13px 2px 13px 13px",
+        "buttonRadius": "11px 3px 11px 3px",
+        "mark": "rain",
+        "designNote": "雾蓝雨幕与伞骨细线。输入框收起两个对角，下沿一条冷暖反光；聚焦亮起冰蓝轮廓。"
+      },
+      "layout": {
+        "position": "35% 44%",
+        "dock": "right"
+      },
+      "cardMeta": {
+        "order": 8,
+        "badge": "电影雨夜",
+        "subtitle": "雾蓝斜雨 · 冷暖霓虹",
+        "description": "透明雨伞折射丰桥湿润夜街光斑，雾蓝斜雨纹理侧栏与对角微透玻璃框，电影氛围拉满。",
+        "miniDock": "right"
+      }
+    },
+    "06": {
+      "id": "06",
+      "slug": "06-midnight-famires-blazer",
+      "displayName": "深夜家庭餐厅·借来的黑西装",
+      "appearance": "dark",
+      "heroAsset": "06-midnight-famires-blazer-4k.jpg",
+      "sha256": "381855c8941e7af5a1e31fab60c1955799fb9b58be903844ced928a70c11362c",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "深夜家庭餐厅",
+      "copywriting": {
+        "emptyStateTitle": "今晚坐靠窗那桌吧",
+        "composerPlaceholder": "菜单之外，还有什么想聊的？"
+      },
+      "colors": {
+        "canvas": "#101827",
+        "sidebar": "#192335",
+        "input": "#243044",
+        "bubble": "#354054",
+        "ink": "#FFF1D8",
+        "muted": "#DDCBAE",
+        "accent": "#F4C575",
+        "second": "#FFAB8C",
+        "line": "#A3865A",
+        "code": "#161E2C",
+        "codeInk": "#FFE5B7",
+        "onAccent": "#302313"
+      },
+      "styleProfile": {
+        "preset": "booth-menu",
+        "fontRole": "mincho",
+        "texture": "booth-piping",
+        "borderWidth": "3px",
+        "borderStyle": "double",
+        "borderColorOverride": "var(--yn-line)",
+        "useGlassBlur": false,
+        "shadowStyle": "brass-piping",
+        "hoverShadow": "inset 0 0 0 3px #243044, 0 4px 0 #080E1B",
+        "focusShadow": "0 0 0 2px #F4C575, 0 3px 0 2px #080E1B",
+        "radius": "12px 12px 6px 6px",
+        "frameShadow": "inset 0 0 0 3px #243044, 0 3px 0 #080E1B",
+        "sidebarTexture": "repeating-linear-gradient(0deg,transparent 0 38px,#F5D6A80A 39px,#060D1820 41px,transparent 43px)",
+        "sidebarRail": "linear-gradient(90deg,#604D35,#F4C575,#725336)",
+        "composerTrim": "repeating-linear-gradient(90deg,#D9B87C 0 4px,transparent 4px 9px) center top 4px / 91% 1px no-repeat",
+        "thinkRule": "4px double var(--yn-accent)",
+        "codeRule": "3px double var(--yn-line)",
+        "bubbleRadius": "12px 12px 3px 12px",
+        "buttonRadius": "7px",
+        "mark": "booth",
+        "designNote": "深蓝卡座、黄铜包边与奶油色菜单。输入框做成双边菜单夹，思考区和代码菜单共用黄铜双线。"
+      },
+      "layout": {
+        "position": "76% 44%",
+        "dock": "left"
+      },
+      "cardMeta": {
+        "order": 1,
+        "badge": "默认主打",
+        "subtitle": "深蓝卡座 · 黄铜双线",
+        "description": "暖黄台灯勾勒靠窗卡座与冰饮芭菲，黄铜双线菜单框与奶油色标题陪你安静写完深夜代码。",
+        "miniDock": "left"
+      }
+    },
+    "11": {
+      "id": "11",
+      "slug": "11-gion-yukata-furin",
+      "displayName": "丰桥祇园夏祭·牵牛花浴衣",
+      "appearance": "light",
+      "heroAsset": "11-gion-yukata-furin-4k.jpg",
+      "sha256": "42edac756ed85063129a96de6c28a3c20211f89803cd61fab2bc33c9d09cddfd",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "祇园风铃",
+      "copywriting": {
+        "emptyStateTitle": "听，风铃响了",
+        "composerPlaceholder": "在风铃下写一句…"
+      },
+      "colors": {
+        "canvas": "#ECF8F6",
+        "sidebar": "#E3F3F0",
+        "input": "#F8FFFC",
+        "bubble": "#D7EEED",
+        "ink": "#173842",
+        "muted": "#46676C",
+        "accent": "#146B75",
+        "second": "#315BA1",
+        "line": "#759E9B",
+        "code": "#E5F2EF",
+        "codeInk": "#244E56",
+        "onAccent": "#F5FFFC"
+      },
+      "styleProfile": {
+        "preset": "furin-washi",
+        "fontRole": "mincho",
+        "texture": "watercolour-pools",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColorOverride": "var(--yn-line)",
+        "useGlassBlur": false,
+        "shadowStyle": "suspended-paper",
+        "hoverShadow": "0 4px 0 #91C6BC99, 0 8px 16px #438E8A25",
+        "focusShadow": "0 0 0 2px #146B75, 0 5px 0 #A9D9CD",
+        "radius": "4px 20px 20px 15px",
+        "frameShadow": "0 3px 0 #91C6BC88, 0 9px 20px #438E8A19",
+        "sidebarTexture": "radial-gradient(ellipse at 12% 12%,#96D8CD4D,transparent 38%),radial-gradient(ellipse at 95% 83%,#90AED832,transparent 40%)",
+        "sidebarRail": "linear-gradient(180deg,#417BAD,#ABDCD4 44%,#3562A4 82%,#DEEDE9)",
+        "composerTrim": "linear-gradient(#315BA1,#315BA1) right 24px top / 1px 11px no-repeat, linear-gradient(165deg,#79C1B8 0 68%,#3B8194 69%) right 21px top 10px / 7px 15px no-repeat",
+        "thinkRule": "2px dotted var(--yn-accent)",
+        "codeRule": "2px solid #93B9B4",
+        "bubbleRadius": "16px 3px 18px 10px",
+        "buttonRadius": "16px 16px 4px 16px",
+        "mark": "furin",
+        "designNote": "薄荷、水青与牵牛花蓝晕染。输入框留有细线吊挂的风铃短册，水彩圆角配细点思考线。"
+      },
+      "layout": {
+        "position": "76% 47%",
+        "dock": "left"
+      },
+      "cardMeta": {
+        "order": 4,
+        "badge": "日间护眼",
+        "subtitle": "薄荷水彩 · 琉璃风铃",
+        "description": "白底牵牛花浴衣与蓝夏威夷刨冰，清透薄荷水彩底配悬挂短册细节，日间阅读清爽不刺眼。",
+        "miniDock": "left"
+      }
+    },
+    "12": {
+      "id": "12",
+      "slug": "12-taisho-roman-hakama",
+      "displayName": "京都红叶·大正浪漫袴装",
+      "appearance": "light",
+      "heroAsset": "12-taisho-roman-hakama-4k.jpg",
+      "sha256": "6b7449dcb1d9af85b05474bb3edd5ef5ae64288fea53fb9d17a53a7d618f3cbf",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "大正红叶",
+      "copywriting": {
+        "emptyStateTitle": "廊下还留着一页秋天",
+        "composerPlaceholder": "落笔，写下今天的事…"
+      },
+      "colors": {
+        "canvas": "#F6ECDB",
+        "sidebar": "#E9D6BA",
+        "input": "#FFF6E5",
+        "bubble": "#F0DBBD",
+        "ink": "#42291F",
+        "muted": "#745344",
+        "accent": "#933248",
+        "second": "#294B7A",
+        "line": "#A57150",
+        "code": "#F6E7D1",
+        "codeInk": "#51372F",
+        "onAccent": "#FFF5DA"
+      },
+      "styleProfile": {
+        "preset": "taisho-kasuri",
+        "fontRole": "mincho",
+        "texture": "woven-arrow-feather",
+        "borderWidth": "3px",
+        "borderStyle": "double",
+        "borderColorOverride": "#85563E",
+        "useGlassBlur": false,
+        "shadowStyle": "woodblock-register",
+        "hoverShadow": "4px 3px 0 #AD855D",
+        "focusShadow": "0 0 0 2px #933248, 3px 4px 0 2px #D6AF7F",
+        "radius": "2px 2px 12px 2px",
+        "frameShadow": "3px 3px 0 #BC9266",
+        "sidebarTexture": "repeating-linear-gradient(135deg,transparent 0 10px,#7952370A 10px 11px,transparent 11px 20px)",
+        "sidebarRail": "repeating-linear-gradient(135deg,#77383D 0 5px,#DCC191 5px 7px,#314D74 7px 12px,#DCC191 12px 14px)",
+        "composerTrim": "repeating-linear-gradient(135deg,#294B7A 0 4px,#E0C095 4px 6px,#933248 6px 10px,#E0C095 10px 12px) left center / 5px 79% no-repeat",
+        "thinkRule": "4px solid var(--yn-accent)",
+        "codeRule": "3px double #925F40",
+        "bubbleRadius": "2px 10px 2px 2px",
+        "buttonRadius": "2px",
+        "mark": "kasuri",
+        "designNote": "秋木、袴红和靛蓝。输入框像木框色纸，左缘织入矢羽纹，焦点用套印错位的红棕边。"
+      },
+      "layout": {
+        "position": "27% 48%",
+        "dock": "right"
+      },
+      "cardMeta": {
+        "order": 9,
+        "badge": "大正浪漫",
+        "subtitle": "矢羽织带 · 赭木双框",
+        "description": "蓝白矢絣和服与古风红叶回廊，温润宣纸底色搭靛蓝矢羽边栏与红棕错位投影，典雅耐看。",
+        "miniDock": "right"
+      }
+    },
+    "19": {
+      "id": "19",
+      "slug": "19-citypop-vinyl-coast",
+      "displayName": "黑胶唱片店·城市流行City-Pop",
+      "appearance": "dark",
+      "heroAsset": "19-citypop-vinyl-coast-4k.jpg",
+      "sha256": "c1a03a3af5d2da01c7a65d028c6be3cb5a586a58f0393bbc9461a0d16070c8fe",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "黑胶海岸",
+      "copywriting": {
+        "emptyStateTitle": "海边那面唱片，听完了吗？",
+        "composerPlaceholder": "下一首，想聊什么？"
+      },
+      "colors": {
+        "canvas": "#171831",
+        "sidebar": "#252440",
+        "input": "#2A274A",
+        "bubble": "#383156",
+        "ink": "#FFEFF5",
+        "muted": "#DAC7E1",
+        "accent": "#FFAB9D",
+        "second": "#8FE4EA",
+        "line": "#B990BA",
+        "code": "#1D1D36",
+        "codeInk": "#FBE0EF",
+        "onAccent": "#392032"
+      },
+      "styleProfile": {
+        "preset": "citypop-groove",
+        "fontRole": "grotesk",
+        "texture": "record-grooves",
+        "borderWidth": "2px",
+        "borderStyle": "solid",
+        "borderColorOverride": "#D49CAF",
+        "useGlassBlur": false,
+        "shadowStyle": "sleeve-offset",
+        "hoverShadow": "4px 4px 0 #8963A6, 6px 6px 0 #201939",
+        "focusShadow": "0 0 0 2px #8FE4EA, 4px 4px 0 2px #E8949F",
+        "radius": "24px 4px 4px 24px",
+        "frameShadow": "3px 3px 0 #785590, 5px 5px 0 #1D1535",
+        "sidebarTexture": "repeating-radial-gradient(circle at 0% 100%,transparent 0 10px,#F1ACBD0F 11px,transparent 12px 16px)",
+        "sidebarRail": "linear-gradient(180deg,#8FE4EA,#B99BE5 30%,#FFAB9D 66%,#F6CC85)",
+        "composerTrim": "linear-gradient(90deg,#FFAB9D 0 38%,#DB9ED1 38% 61%,#8FE4EA 61%) right 14px bottom 2px / 44% 3px no-repeat",
+        "thinkRule": "4px solid var(--yn-second)",
+        "codeRule": "2px solid #BA91BB",
+        "bubbleRadius": "20px 2px 2px 20px",
+        "buttonRadius": "50%",
+        "mark": "record",
+        "designNote": "午夜紫唱片封套、珊瑚与水蓝分色。输入框沿唱片弧形收头，底边印三色落日条，按钮是圆形唱片。"
+      },
+      "layout": {
+        "position": "29% 46%",
+        "dock": "right"
+      },
+      "cardMeta": {
+        "order": 5,
+        "badge": "炫酷吸睛",
+        "subtitle": "City-Pop · 黑胶唱片纹",
+        "description": "落日棕榈海风与复古橘黄耳机，侧栏暗藏黑胶同心唱片纹，珊瑚橘与水蓝三色封套边夜感十足。",
+        "miniDock": "right"
+      }
+    },
+    "35": {
+      "id": "35",
+      "slug": "35-british-detective",
+      "displayName": "神秘侦探·格子斗篷放大镜",
+      "appearance": "dark",
+      "heroAsset": "35-british-detective-4k.jpg",
+      "sha256": "ae6b009d06eb15aa501f1a46d5d50acb411a10df3398087ee215a701be39deea",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "黄铜侦探",
+      "copywriting": {
+        "emptyStateTitle": "这桩谜案，从哪条线索说起？",
+        "composerPlaceholder": "把第一条线索放进卷宗…"
+      },
+      "colors": {
+        "canvas": "#1D201D",
+        "sidebar": "#282B25",
+        "input": "#31352E",
+        "bubble": "#3D4034",
+        "ink": "#F4ECD7",
+        "muted": "#CFC8AF",
+        "accent": "#E5C27F",
+        "second": "#9FC4AB",
+        "line": "#A18D65",
+        "code": "#21251F",
+        "codeInk": "#ECE4C8",
+        "onAccent": "#2B291F"
+      },
+      "styleProfile": {
+        "preset": "detective-folio",
+        "fontRole": "book",
+        "texture": "houndstooth",
+        "borderWidth": "2px",
+        "borderStyle": "solid",
+        "borderColorOverride": "#A18D65",
+        "useGlassBlur": false,
+        "shadowStyle": "engraved-folio",
+        "hoverShadow": "inset 0 0 0 2px #31352E,inset 0 0 0 3px #AA9167,3px 3px 0 #141912",
+        "focusShadow": "0 0 0 2px #E5C27F,inset 0 0 0 3px #615A41,2px 3px 0 #141912",
+        "radius": "3px 10px 3px 10px",
+        "frameShadow": "inset 0 0 0 2px #31352E,inset 0 0 0 3px #756B50,2px 3px 0 #141912",
+        "sidebarTexture": "repeating-linear-gradient(52deg,transparent 0 5px,#D5B98C0D 5px 7px),repeating-linear-gradient(-52deg,transparent 0 6px,#B6B89F0B 6px 8px)",
+        "sidebarRail": "repeating-linear-gradient(0deg,#7F7156 0 6px,#C8AD7A 6px 7px,#413E31 7px 9px)",
+        "composerTrim": "radial-gradient(circle,#F1D8A1 0 1px,#6F6146 2px,transparent 3px) left 7px top 7px / 7px 7px no-repeat,radial-gradient(circle,#F1D8A1 0 1px,#6F6146 2px,transparent 3px) right 7px bottom 7px / 7px 7px no-repeat",
+        "thinkRule": "5px double var(--yn-accent)",
+        "codeRule": "2px dashed #99876A",
+        "bubbleRadius": "3px 9px 2px 9px",
+        "buttonRadius": "4px 9px 4px 9px",
+        "mark": "lens",
+        "designNote": "栗棕、墨绿与旧铜。侧栏织入斗篷格纹，输入框有卷宗压线和两枚铜铆钉，代码块沿剪裁虚线装订。"
+      },
+      "layout": {
+        "position": "31% 45%",
+        "dock": "right"
+      },
+      "cardMeta": {
+        "order": 3,
+        "badge": "卷宗探案",
+        "subtitle": "斗篷格纹 · 黄铜铆钉",
+        "description": "格纹侦探斗篷与复古煤气灯光影，输入框化作带黄铜铆钉的探案卷宗，虚线代码卡质感拉满。",
+        "miniDock": "right"
+      }
+    },
+    "39": {
+      "id": "39",
+      "slug": "39-tropical-straw-hat",
+      "displayName": "热带海岛度假·草帽白蕾丝",
+      "appearance": "light",
+      "heroAsset": "39-tropical-straw-hat-4k.jpg",
+      "sha256": "cf265bd9d6d6474d06d67744b2f7683384c0aa11c5dc8828e0253aa2cbc1054e",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "海岛草帽",
+      "copywriting": {
+        "emptyStateTitle": "海风正好，坐一会儿？",
+        "composerPlaceholder": "让海风捎句话…"
+      },
+      "colors": {
+        "canvas": "#E9F8F6",
+        "sidebar": "#D6F0E8",
+        "input": "#F5FFFB",
+        "bubble": "#CDEFE7",
+        "ink": "#173D46",
+        "muted": "#3C666D",
+        "accent": "#006E79",
+        "second": "#A23F32",
+        "line": "#548C89",
+        "code": "#E1F3EF",
+        "codeInk": "#20525A",
+        "onAccent": "#F3FFFA"
+      },
+      "styleProfile": {
+        "preset": "island-weave",
+        "fontRole": "rounded",
+        "texture": "straw-crosshatch",
+        "borderWidth": "2px",
+        "borderStyle": "solid",
+        "borderColorOverride": "#518A86",
+        "useGlassBlur": false,
+        "shadowStyle": "seafoam-float",
+        "hoverShadow": "0 5px 0 #79B8AB,0 8px 14px #337F7926",
+        "focusShadow": "0 0 0 2px #006E79,0 5px 0 2px #D5AE65",
+        "radius": "28px 28px 8px 28px",
+        "frameShadow": "0 4px 0 #82BFB0,0 8px 12px #337F7919",
+        "sidebarTexture": "repeating-linear-gradient(35deg,transparent 0 6px,#5B926614 6px 8px),repeating-linear-gradient(-35deg,transparent 0 6px,#AE9A5F18 6px 8px)",
+        "sidebarRail": "repeating-linear-gradient(38deg,#C39959 0 3px,#F1D9A0 3px 6px,#76A999 6px 8px)",
+        "composerTrim": "radial-gradient(circle at 5px -1px,transparent 4px,#74BCB3 4.5px 5.5px,transparent 6px) center bottom 3px / 11px 8px repeat-x",
+        "thinkRule": "3px dotted var(--yn-accent)",
+        "codeRule": "2px solid #58958E",
+        "bubbleRadius": "21px 21px 4px 21px",
+        "buttonRadius": "50% 50% 23% 50%",
+        "mark": "island",
+        "designNote": "海玻璃绿配草编金与珊瑚色。泡沫圆角的输入框下沿有一排细浪，侧栏沿帽檐编织。"
+      },
+      "layout": {
+        "position": "29% 44%",
+        "dock": "right",
+        "heroWidthScale": 0.95
+      },
+      "cardMeta": {
+        "order": 10,
+        "badge": "夏日海风",
+        "subtitle": "草编纹理 · 海玻璃圆角",
+        "description": "湛蓝海浪、宽檐草帽与菠萝冷饮，交错草编侧栏配海玻璃圆角卡片与浪花底边，扑面夏日活力。",
+        "miniDock": "right"
+      }
+    },
+    "40": {
+      "id": "40",
+      "slug": "40-cozy-pajama-eyemask",
+      "displayName": "居家懒人睡衣·深夜追番眼罩",
+      "appearance": "dark",
+      "heroAsset": "40-cozy-pajama-eyemask-4k.jpg",
+      "sha256": "50252e20605817e3b3b033966997bc3be4bfbbd6bf353aef0e47064e303fa3d0",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "深夜追番",
+      "copywriting": {
+        "emptyStateTitle": "还没睡？再看一集。",
+        "composerPlaceholder": "窝进毯子，慢慢说…"
+      },
+      "colors": {
+        "canvas": "#242137",
+        "sidebar": "#2D2942",
+        "input": "#39334E",
+        "bubble": "#48405B",
+        "ink": "#FBF0FF",
+        "muted": "#DCCAE3",
+        "accent": "#E8C4F0",
+        "second": "#F3C89A",
+        "line": "#B6A1C9",
+        "code": "#2D293E",
+        "codeInk": "#F2E4F6",
+        "onAccent": "#382B43"
+      },
+      "styleProfile": {
+        "preset": "pajama-quilt",
+        "fontRole": "rounded",
+        "texture": "flannel-plaid",
+        "borderWidth": "2px",
+        "borderStyle": "dashed",
+        "borderColorOverride": "#BEA4CA",
+        "useGlassBlur": false,
+        "shadowStyle": "padded-seam",
+        "hoverShadow": "0 5px 0 #211D30,0 9px 20px #18132168",
+        "focusShadow": "0 0 0 2px #E8C4F0,0 5px 0 2px #48374C",
+        "radius": "26px",
+        "frameShadow": "0 5px 0 #211D30,0 8px 20px #18132150",
+        "sidebarTexture": "repeating-linear-gradient(0deg,transparent 0 28px,#B9A9D617 28px 33px,transparent 33px 37px),repeating-linear-gradient(90deg,transparent 0 28px,#EBC3BB12 28px 33px,transparent 33px 37px)",
+        "sidebarRail": "repeating-linear-gradient(0deg,#B0A0CA 0 5px,#574864 5px 9px)",
+        "composerTrim": "radial-gradient(ellipse at center,#EACCA9 0 1px,transparent 1.8px) center bottom 4px / 10px 3px repeat-x",
+        "thinkRule": "3px dashed var(--yn-second)",
+        "codeRule": "1px dashed #B5A0C3",
+        "bubbleRadius": "20px 20px 7px 20px",
+        "buttonRadius": "18px",
+        "mark": "moon",
+        "designNote": "睡衣格纹、紫灰软垫与暖杏色线头。输入框有枕头弧角、绗缝虚线和软阴影。"
+      },
+      "layout": {
+        "position": "50% 40%",
+        "dock": "lower-left",
+        "heroWidthScale": 0.95
+      },
+      "cardMeta": {
+        "order": 6,
+        "badge": "治愈暗色",
+        "subtitle": "睡衣格纹 · 软垫绗缝",
+        "description": "云朵眼罩配深夜卧室暖灯薯片，紫灰法兰绒格纹侧栏与枕头虚线缝边输入框，熬夜也松弛。",
+        "miniDock": "left"
+      }
+    },
+    "42": {
+      "id": "42",
+      "slug": "42-bauhaus-geometric",
+      "displayName": "包豪斯几何构成·极简先锋",
+      "appearance": "light",
+      "heroAsset": "42-bauhaus-geometric-4k.jpg",
+      "sha256": "d5fd5eac8ddadbba1531580fe24814bdc3b01cfe15f1277d0220e6ac0d1cd91b",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "包豪斯构成",
+      "copywriting": {
+        "emptyStateTitle": "从一个简单的形开始",
+        "composerPlaceholder": "在这里写下第一笔…"
+      },
+      "colors": {
+        "canvas": "#F3EFE3",
+        "sidebar": "#ECE8DA",
+        "input": "#FFFCF2",
+        "bubble": "#F3D454",
+        "ink": "#171A1F",
+        "muted": "#4F5052",
+        "accent": "#174DA0",
+        "second": "#AC3025",
+        "line": "#252528",
+        "code": "#EBE9DC",
+        "codeInk": "#17253D",
+        "onAccent": "#FFFFFF"
+      },
+      "styleProfile": {
+        "preset": "bauhaus-grid",
+        "fontRole": "grotesk",
+        "texture": "constructivist-grid",
+        "borderWidth": "3px",
+        "borderStyle": "solid",
+        "borderColorOverride": "#222329",
+        "useGlassBlur": false,
+        "shadowStyle": "primary-block",
+        "hoverShadow": "6px 6px 0 #1D4F9F",
+        "focusShadow": "0 0 0 2px #A22D26,6px 6px 0 2px #EFC634",
+        "radius": "0",
+        "frameShadow": "5px 5px 0 #1D4F9F",
+        "sidebarTexture": "linear-gradient(90deg,transparent 95%,#20212610 95%),linear-gradient(0deg,transparent 95%,#20212610 95%)",
+        "sidebarRail": "linear-gradient(180deg,#1D4F9F 0 34%,#EBC835 34% 62%,#B6382D 62% 82%,#23242A 82%)",
+        "composerTrim": "linear-gradient(90deg,#B6382D 0 37%,#EBC835 37% 68%,#1D4F9F 68%) right top / 64px 6px no-repeat",
+        "thinkRule": "6px solid var(--yn-second)",
+        "codeRule": "3px solid #252528",
+        "bubbleRadius": "0",
+        "buttonRadius": "0",
+        "mark": "bauhaus",
+        "designNote": "米白、三原色、黑色构成线。输入框是零圆角粗黑框，蓝色硬投影；聚焦后转为红黄套色。"
+      },
+      "layout": {
+        "position": "24% 44%",
+        "dock": "right"
+      },
+      "cardMeta": {
+        "order": 2,
+        "badge": "潮流构成",
+        "subtitle": "粗黑直角 · 蓝色硬投影",
+        "description": "红黄蓝几何圆弧配粗黑直角框与蓝色硬偏移投影，柠檬黄消息气泡，平面辨识度直接拉满。",
+        "miniDock": "right"
+      }
+    },
+    "45": {
+      "id": "45",
+      "slug": "45-colored-pencil-journal",
+      "displayName": "彩色铅笔手账·随性涂鸦风",
+      "appearance": "light",
+      "heroAsset": "45-colored-pencil-journal-4k.jpg",
+      "sha256": "105c226715e518ce6b73757046d624f2af1e0ba78a1f86d90b1267cc6d42474b",
+      "size": [
+        3840,
+        2160
+      ],
+      "shortName": "彩铅手账",
+      "copywriting": {
+        "emptyStateTitle": "今天的手账，留一页给你",
+        "composerPlaceholder": "写在这一页的空白处…"
+      },
+      "colors": {
+        "canvas": "#F9F3E6",
+        "sidebar": "#F1E9D6",
+        "input": "#FFFAEF",
+        "bubble": "#F6E6C8",
+        "ink": "#393730",
+        "muted": "#695E54",
+        "accent": "#385E9B",
+        "second": "#A64843",
+        "line": "#8E806A",
+        "code": "#F9EFDA",
+        "codeInk": "#424540",
+        "onAccent": "#FFFFFF"
+      },
+      "styleProfile": {
+        "preset": "pencil-notebook",
+        "fontRole": "notebook",
+        "texture": "notebook-ruling",
+        "borderWidth": "1px",
+        "borderStyle": "solid",
+        "borderColorOverride": "#726D5E",
+        "useGlassBlur": false,
+        "shadowStyle": "stacked-paper",
+        "hoverShadow": "2px 2px 0 #B4A083,3px 4px 0 #D6C6AB",
+        "focusShadow": "0 0 0 2px #5279B2,2px 4px 0 2px #D7C29E",
+        "radius": "5px 13px 4px 10px / 9px 5px 12px 4px",
+        "frameShadow": "1px 2px 0 #B9A98A,2px 4px 0 #D6C6AB",
+        "sidebarTexture": "repeating-linear-gradient(0deg,transparent 0 23px,#839EBA33 23px 24px)",
+        "sidebarRail": "repeating-linear-gradient(0deg,#BE776B 0 2px,#ECD4A9 2px 19px)",
+        "composerTrim": "repeating-linear-gradient(135deg,#E5B99C 0 3px,#F5D0B6 3px 6px) right 18px top / 35px 6px no-repeat,linear-gradient(#C48380,#C48380) left 7px center / 1px 80% no-repeat",
+        "thinkRule": "2px dashed var(--yn-accent)",
+        "codeRule": "1px dashed #867761",
+        "bubbleRadius": "4px 12px 5px 8px",
+        "buttonRadius": "4px 9px 5px 8px",
+        "mark": "pencil",
+        "designNote": "铅笔灰、牛皮纸与蓝彩铅。侧栏有手账横线，输入框带不齐的纸角、红页边和一截斜纹胶带。"
+      },
+      "layout": {
+        "position": "56% 40%",
+        "dock": "lower-left",
+        "heroWidthScale": 0.95
+      },
+      "cardMeta": {
+        "order": 7,
+        "badge": "手作手账",
+        "subtitle": "方格纸页 · 纸胶带贴边",
+        "description": "温暖彩铅画风与甜点小贴纸，真实手账横线纸面配斜纹纸胶带边角，聊天像在写一页彩色手账。",
+        "miniDock": "left"
+      }
+    }
+  },
+  "original": {
+    "id": "original",
+    "number": "11",
+    "shortName": "DeepSeek 原版",
+    "cardMeta": {
+      "order": 11,
+      "badge": "宿主原版",
+      "subtitle": "原生界面 · 沿用外观设置",
+      "description": "使用 DeepSeek 自带的首页、侧栏和输入框。浅色、深色或跟随系统，沿用「通用设置」里的外观选择。"
+    },
+    "thumbs": {
+      "light": "native/original-light.jpg",
+      "dark": "native/original-dark.jpg"
+    }
+  }
+}
