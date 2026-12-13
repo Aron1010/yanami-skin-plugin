@@ -1,0 +1,345 @@
+/* Keep Codex's layout and event targets. Only the live conversation surface
+   receives art, with semantic colours scoped to that surface and its rail. */
+/* A secondary control normally inherits an already resolved colour from
+   the native palette. Rebind both surface and foreground at each boundary,
+   including popovers rendered outside <main>. Do not mutate system settings. */
+html[data-yn-cx-active] :is(
+ [data-yc-host], [data-yc-editor], [data-composer-surface-variant], [data-composer-footer-responsive],
+ [data-thread-summary-card-host], [data-summary-panel-variant], [data-pip-obstacle="thread-summary-panel-popover"],
+ [data-app-shell-left-panel-appearance], aside.app-shell-left-panel, #app-shell-sidebar, [data-app-navigation-rail],
+ [data-app-shell-titlebar], [data-app-shell-main-titlebar], [data-app-shell-header-toolbar], [data-app-shell-tab-strip-controller],
+ [data-user-message-bubble], [role=menu]:has(#yanami-cx-menu), #yanami-cx-gallery-backdrop
+) {
+ color-scheme:var(--yn-scheme)!important;
+ color:var(--yn-ink);
+ --yc-edge:color-mix(in srgb,var(--yn-line) 54%,var(--yn-canvas));
+ --yc-hover:color-mix(in srgb,var(--yn-ink) 10%,transparent);
+ --yc-link:color-mix(in srgb,var(--yn-accent) 80%,var(--yn-ink));
+ --yc-weak:color-mix(in srgb,var(--yn-muted) 78%,var(--yn-ink));
+ --codex-base-accent:var(--yn-accent)!important;
+ --codex-base-ink:var(--yn-ink)!important;
+ --codex-base-surface:var(--yn-canvas)!important;
+ --app-color-background-surface:var(--yn-canvas)!important;
+ --app-color-background-surface-under:var(--yn-sidebar)!important;
+ --app-color-background-card:var(--yn-input)!important;
+ --app-color-background-editor-opaque:var(--yn-code)!important;
+ --app-color-background-elevated-primary:var(--yn-input)!important;
+ --app-color-background-elevated-primary-opaque:var(--yn-input)!important;
+ --app-color-background-elevated-secondary:var(--yn-input)!important;
+ --app-color-background-elevated-secondary-opaque:var(--yn-input)!important;
+ --app-color-background-elevated-tertiary-opaque:var(--yn-sidebar)!important;
+ --app-color-background-under:var(--yn-sidebar)!important;
+ --app-color-text-foreground:var(--yn-ink)!important;
+ --app-color-text-foreground-secondary:var(--yc-weak)!important;
+ --app-color-text-foreground-tertiary:var(--yc-weak)!important;
+ --app-color-text-secondary:var(--yc-weak)!important;
+ --app-color-text-tertiary:var(--yc-weak)!important;
+ --app-color-text-emphasis:var(--yn-ink)!important;
+ --app-color-text-accent:var(--yc-link)!important;
+ --app-color-text-button-secondary:var(--yn-ink)!important;
+ --app-color-text-button-tertiary:var(--yc-weak)!important;
+ --app-color-icon-primary:var(--yn-ink)!important;
+ --app-color-icon-secondary:var(--yc-weak)!important;
+ --app-color-icon-tertiary:var(--yc-weak)!important;
+ --app-color-icon-accent:var(--yc-link)!important;
+ --app-color-border:var(--yc-edge)!important;
+ --color-token-foreground:var(--yn-ink)!important;
+ --color-token-description-foreground:var(--yc-weak)!important;
+ --color-token-text-primary:var(--yn-ink)!important;
+ --color-token-text-secondary:var(--yc-weak)!important;
+ --color-token-text-tertiary:var(--yc-weak)!important;
+ --color-token-text-link-foreground:var(--yc-link)!important;
+ --color-token-main-surface-primary:var(--yn-canvas)!important;
+ --color-token-main-surface-secondary:var(--yn-sidebar)!important;
+ --color-token-side-bar-background:var(--yn-sidebar)!important;
+ --color-token-editor-foreground:var(--yn-ink)!important;
+ --color-token-input-background:var(--yn-input)!important;
+ --color-token-input-foreground:var(--yn-ink)!important;
+ --color-token-list-hover-background:var(--yc-hover)!important;
+ --color-token-list-active-selection-background:var(--yn-bubble)!important;
+ --color-token-list-active-selection-foreground:var(--yn-ink)!important;
+ --color-token-button-background:var(--yn-accent)!important;
+ --color-token-button-foreground:var(--yn-onAccent)!important;
+ --color-token-border:var(--yc-edge)!important;
+ --color-text:var(--yn-ink)!important;
+ --color-text-foreground:var(--yn-ink)!important;
+ --color-text-emphasis:var(--yn-ink)!important;
+ --color-text-prose:var(--yn-ink)!important;
+ --color-text-inverse:var(--yn-canvas)!important;
+ --color-text-primary:var(--yn-ink)!important;
+ --color-text-primary-ghost:var(--yn-ink)!important;
+ --color-text-primary-outline:var(--yn-ink)!important;
+ --color-text-primary-soft:var(--yn-ink)!important;
+ --color-text-secondary:var(--yc-weak)!important;
+ --color-text-tertiary:var(--yc-weak)!important;
+ --color-text-disabled:var(--yn-muted)!important;
+ --color-text-secondary-ghost:var(--yc-weak)!important;
+ --color-text-secondary-ghost-hover:var(--yn-ink)!important;
+ --color-text-primary-ghost-hover:var(--yn-ink)!important;
+ --color-text-secondary-outline:var(--yn-ink)!important;
+ --color-text-secondary-outline-hover:var(--yn-ink)!important;
+ --color-text-secondary-soft:var(--yn-ink)!important;
+ --color-text-secondary-soft-alt:var(--yn-ink)!important;
+ --color-text-accent-ghost:var(--yn-ink)!important;
+ --color-text-accent-ghost-hover:var(--yc-link)!important;
+ --color-background-secondary-ghost-hover:var(--yc-hover)!important;
+ --color-background-secondary-ghost-active:var(--yc-hover)!important;
+ --color-background-secondary-soft:var(--yn-input)!important;
+ --color-background-secondary-soft-hover:var(--yn-bubble)!important;
+ --color-background-primary-soft:var(--yn-input)!important;
+ --color-background-primary-ghost-hover:var(--yc-hover)!important;
+ --color-foreground:var(--yn-ink)!important;
+ --color-description:var(--yc-weak)!important;
+ --color-surface:var(--yn-canvas)!important;
+ --color-surface-canvas:var(--yn-canvas)!important;
+ --color-surface-card:var(--yn-input)!important;
+ --color-surface-elevated:var(--yn-input)!important;
+ --color-surface-elevated-secondary:var(--yn-input)!important;
+ --color-surface-secondary:var(--yn-sidebar)!important;
+ --color-surface-tertiary:var(--yn-code)!important;
+ --color-surface-sidebar:var(--yn-sidebar)!important;
+ --color-background-surface:var(--yn-canvas)!important;
+ --color-background-user-message:var(--yn-bubble)!important;
+ --color-background-user-message-compact:var(--yn-bubble)!important;
+ --color-text-user-message:var(--yn-ink)!important;
+ --user-message-text-color:var(--yn-ink)!important;
+ --color-background-composer-primary:var(--yn-accent)!important;
+ --color-text-composer-primary:var(--yn-onAccent)!important;
+ --color-background-composer-surface:var(--yn-input)!important;
+ --color-background-composer-action-bar:var(--yn-input)!important;
+ --color-border:var(--yc-edge)!important;
+ --color-border-default:var(--yc-edge)!important;
+ --color-border-secondary-outline:var(--yc-edge)!important;
+ --color-border-subtle:color-mix(in srgb,var(--yn-ink) 16%,transparent)!important;
+ --color-accent:var(--yn-accent)!important;
+ --color-text-accent:var(--yc-link)!important;
+ --color-text-accent-hover:var(--yn-ink)!important;
+ --color-text-on-accent:var(--yn-onAccent)!important;
+ --link-primary-text-color:var(--yc-link)!important;
+ --link-primary-text-color-hover:var(--yn-ink)!important;
+ --color-token-text-link:var(--yc-link)!important;
+ --color-token-link:var(--yc-link)!important;
+ --legacy-accent-link:var(--yc-link)!important;
+ --codex-theme-accent-color:var(--yn-accent)!important;
+ --color-token-text-muted:var(--yc-weak)!important;
+}
+html[data-yn-cx-active] :is(aside[data-app-shell-left-panel-appearance],aside.app-shell-left-panel,#app-shell-sidebar,nav[data-app-navigation-rail]){
+ background-color:var(--yn-sidebar)!important;background-image:var(--yn-rail),var(--yn-side-pattern)!important;
+ background-repeat:no-repeat,repeat!important;background-position:right center,top left!important;
+ background-size:4px 100%,var(--yn-side-size,auto)!important;color:var(--yn-ink)!important;
+ --color-surface:var(--yn-sidebar)!important;--app-color-background-surface:var(--yn-sidebar)!important
+}
+html[data-yn-cx-active] :is(aside[data-app-shell-left-panel-appearance],aside.app-shell-left-panel,#app-shell-sidebar,nav[data-app-navigation-rail]) :is([aria-current=page],[aria-selected=true],[data-active=true],.sidebar-item:hover):not(:is([aria-current=page],[aria-selected=true],[data-active=true],.sidebar-item:hover) *){
+ background-color:var(--yn-bubble)!important;color:var(--yn-ink)!important;
+ border-radius:var(--yn-button-radius);box-shadow:inset 3px 0 var(--yn-accent)
+}
+html[data-yn-cx-active] :is([data-app-shell-titlebar],[data-app-shell-main-titlebar]){
+ background:var(--yn-canvas)!important;color:var(--yn-ink)!important
+}
+[data-yc-host]{isolation:isolate!important;background:var(--yn-canvas)!important;color:var(--yn-ink)!important}
+[data-yc-position]{position:relative}
+[data-yc-host] [data-yc-plane], [data-yc-host] :is([data-home-feed-viewport],.thread-scroll-container,[data-app-shell-page-surface]){background-color:transparent!important;background-image:none!important}
+#yanami-cx-art-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;z-index:-1}
+#yanami-cx-art-stage .yn-v4-art{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+/* Match the slider exactly. No second wash over the centre of the art. */
+[data-yc-scene=home] [data-yc-expand]{width:100%!important;max-width:100%!important}
+[data-yc-host] [data-yc-hero]{
+ box-sizing:border-box;width:var(--yn-home-width)!important;max-width:calc(100% - 40px)!important;
+ flex:none!important;align-self:flex-start!important;margin-inline:5% auto!important;
+}
+[data-yc-dock$=right] [data-yc-hero]{align-self:flex-end!important;margin-inline:auto 5%!important}
+[data-yc-dock^=lower] [data-yc-hero]{margin-block-start:auto!important;margin-block-end:clamp(20px,5vh,72px)!important}
+[data-yc-dock=bottom] [data-yc-hero]{width:calc(100% - 36px)!important;margin: auto 18px 22px!important;align-self:center!important}
+[data-yc-scene=home]:has(#yanami-cx-caption) :is([data-testid="home-icon"],[data-yc-plane]>h1:not(:has(button,a,input))){display:none!important}
+#yanami-cx-caption{width:100%;margin:0 0 18px;display:flex;pointer-events:none}
+[data-yc-dock$=right] #yanami-cx-caption{justify-content:flex-end}
+#yanami-cx-caption .yn-heading {
+ display:inline-flex;gap:.6em;align-items:center;max-width:100%;box-sizing:border-box;
+ padding:.55em .78em;color:var(--yn-ink);background:var(--yn-input);border:var(--yn-border);
+ border-radius:var(--yn-radius);font:650 clamp(18px,2vw,29px)/1.35 var(--yn-display);text-wrap:balance
+}
+#yanami-cx-caption .yn-sign{flex:none;display:inline-block;box-sizing:border-box;width:.82em;height:.82em}
+[data-yc-host] [data-yc-editor]{
+ position:relative;box-sizing:border-box;isolation:isolate;
+ background:color-mix(in srgb,var(--yn-input) var(--yc-glass,100%),transparent)!important;
+ color:var(--yn-ink)!important;border:var(--yn-border)!important;border-radius:var(--yn-radius)!important;
+ box-shadow:var(--yn-shadow)!important;--color-surface:var(--yn-input);--app-color-background-surface:var(--yn-input)
+}
+[data-yc-host] [data-yc-editor]:before{
+ content:"";position:absolute;pointer-events:none;inset:0;z-index:1;border-radius:inherit;background:var(--yn-trim)
+}
+[data-yc-host] [data-yc-editor]:hover{box-shadow:var(--yn-hover)!important}
+[data-yc-host] [data-yc-editor]:focus-within{box-shadow:var(--yn-focus)!important;border-color:var(--yn-accent)!important}
+[data-yc-host] [data-yc-editor] :is([contenteditable=true],textarea,.ProseMirror){color:var(--yn-ink)!important;caret-color:var(--yn-accent)!important;background:transparent!important}
+[data-yc-editor] [data-placeholder]:before,[data-yc-editor] textarea::placeholder{color:var(--yn-muted)!important}
+[data-yc-editor] button:is([type=submit],[aria-label="发送"],[aria-label="Send"],[aria-label="发送消息"]):not(:disabled){
+ background:var(--yn-accent)!important;color:var(--yn-onAccent)!important;border-radius:var(--yn-button-radius)!important
+}
+/* Only the actual prompt bubble gets a fill. The two row markers also
+   wrap metadata, action buttons, attachments and reserved empty space. */
+[data-yc-scene=thread] [data-user-message-bubble] {
+ color:var(--yn-ink)!important;--user-message-text-color:var(--yn-ink);
+ background-color:var(--yn-bubble)!important;border-radius:var(--yn-bubble-radius);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--yn-line) 26%,transparent);
+}
+html[data-yn-cx-theme="42"] :is([data-yc-scene=thread] [data-user-message-bubble],.ys .ys-q){
+ background-color:color-mix(in srgb,var(--yn-bubble) 60%,var(--yn-input))!important;
+ border-radius:14px 14px 5px 14px;
+}
+[data-yc-host] :is([data-message-author-role=assistant],[data-local-conversation-final-assistant],.markdown){
+ color:var(--yn-ink);--tw-prose-body:var(--yn-ink);--tw-prose-headings:var(--yn-ink);--tw-prose-links:var(--yn-accent);--tw-prose-code:var(--yn-codeInk)
+}
+[data-yc-host] :is(.markdown,[data-message-author-role],[data-local-conversation-final-assistant]) pre:not(.monaco-editor pre){
+ background-color:var(--yn-code)!important;color:var(--yn-codeInk);outline:var(--yn-code-rule);outline-offset:-1px;border-radius:var(--yn-small-radius)
+}
+[data-yc-host] :is(.markdown,[data-message-author-role]) a{color:var(--yn-accent)}
+[data-yc-host] :is([data-variant=think],[data-yn-activity]){border-inline-start:var(--yn-think-rule);color:var(--yn-muted);padding-left:12px}
+#yanami-cx-menu{
+ display:flex;align-items:center;box-sizing:border-box;gap:8px;min-height:29px;width:100%;padding:4px 9px;cursor:pointer;
+ color:inherit;border:0;background:transparent;border-radius:7px;font:500 14px var(--yn-ui,-apple-system,sans-serif);
+ -webkit-app-region:no-drag;pointer-events:auto;white-space:nowrap
+}
+#yanami-cx-menu svg{color:currentColor;opacity:.8;flex:none}
+#yanami-cx-menu kbd{font:inherit;color:inherit;opacity:.54;margin-left:auto}
+#yanami-cx-menu:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 10%,transparent)}
+#yanami-cx-gallery-backdrop[open]{pointer-events:auto}
+#yanami-cx-gallery-backdrop{
+ position:fixed;inset:0;margin:auto;border:1px solid color-mix(in srgb,currentColor 17%,transparent);padding:0;
+ width:min(992px,calc(100vw - 64px));max-width:none;max-height:calc(100dvh - 56px);
+ background:var(--yn-canvas,Canvas);color:var(--yn-ink,CanvasText);border-radius:18px;overflow:hidden;
+ box-shadow:0 18px 95px #0006;-webkit-app-region:no-drag;text-align:start;isolation:isolate
+}
+#yanami-cx-gallery-backdrop::backdrop{background:#08111e66;backdrop-filter:blur(4px)}
+#yanami-cx-gallery-backdrop .yc-scroll{box-sizing:border-box;padding:24px 30px 18px;max-height:calc(100dvh - 58px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#yanami-cx-gallery-backdrop .ys-head{padding-right:36px}
+#yc-close{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;position:absolute;top:21px;right:21px;cursor:pointer;z-index:5}
+#yc-close:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+#yanami-cx-gallery-backdrop .ys img{max-width:none}
+.yn-opening{font-family:var(--yn-ui,-apple-system,sans-serif)}
+html[data-yn-preset="bauhaus-grid"] { --yn-side-size:48px 48px; }
+html[data-yn-preset="rain-glint"] .yn-sign { background:repeating-linear-gradient(112deg,transparent 0 3px,var(--yn-accent) 3px 5px,transparent 5px 8px); }
+html[data-yn-preset="booth-menu"] .yn-sign { border:3px double var(--yn-accent); border-radius:50% 50% 2px 2px; }
+html[data-yn-preset="furin-washi"] .yn-sign { border-radius:50% 50% 25% 25%; border:1.5px solid var(--yn-accent); border-bottom:4px solid var(--yn-second); }
+html[data-yn-preset="taisho-kasuri"] .yn-sign { background:repeating-linear-gradient(135deg,var(--yn-accent) 0 3px,var(--yn-input) 3px 4px,var(--yn-second) 4px 7px); transform:scale(.76) rotate(45deg); }
+html[data-yn-preset="citypop-groove"] .yn-sign { border-radius:50%; background:repeating-radial-gradient(circle,var(--yn-accent) 0 2px,var(--yn-input) 2px 3px,var(--yn-second) 3px 4px,var(--yn-input) 4px 6px); }
+html[data-yn-preset="detective-folio"] .yn-sign { border:2px solid var(--yn-accent); border-radius:50%; width:.65em;height:.65em;box-shadow:3px 4px 0 -1px var(--yn-input),5px 6px 0 -2px var(--yn-accent); }
+html[data-yn-preset="island-weave"] .yn-sign { border-radius:60% 12% 60% 12%; background:repeating-linear-gradient(45deg,#DABA78 0 2px,#527F6D 2px 3px); }
+html[data-yn-preset="pajama-quilt"] .yn-sign { border-radius:50%; box-shadow:inset -5px -2px var(--yn-second); }
+html[data-yn-preset="bauhaus-grid"] .yn-sign { background:linear-gradient(90deg,var(--yn-second) 48%,transparent 48% 55%,var(--yn-accent) 55%);border-block-end:4px solid #E7BA23; }
+html[data-yn-preset="pencil-notebook"] .yn-sign { background:repeating-linear-gradient(140deg,transparent 0 3px,var(--yn-accent) 3px 4px,transparent 4px 6px);border-bottom:2px solid var(--yn-second); transform:rotate(-8deg); }
+
+[data-yc-scene=thread] [data-yc-editor]{border:1px solid transparent!important;outline:var(--yn-border)!important;outline-offset:-1px}
+[data-yc-scene=thread] [data-yc-editor]:focus-within{outline-color:var(--yn-accent)!important}
+
+html[data-yn-cx-active] [data-yc-host] :is([data-message-author-role],[data-local-conversation-final-assistant]) :is(p,li,h1,h2,h3,h4):not(pre *,[role=dialog] *){color:var(--yn-ink)}
+[data-yc-editor] :is(.bg-surface,[class*="bg-token-input-background"]):has([contenteditable=true]){background:transparent!important}
+[data-yc-scene=home][data-yc-dock=bottom] [data-yc-hero]{margin-block:auto 24px!important}
+html[data-yn-cx-active] [role=menu]:has(#yanami-cx-menu){--color-text:var(--yn-ink);--color-text-secondary:var(--yn-muted);--color-surface:var(--yn-input);color:var(--yn-ink);background-color:var(--yn-input)}
+#yanami-cx-menu:focus-visible{outline:2px solid var(--yn-accent,Highlight);outline-offset:-2px}
+
+/* These cards can be floating, docked or in a portal. Paint the actual
+   card and never the full-window pointer-events-none positioning host. */
+html[data-yn-cx-active] :is([data-summary-panel-variant],[data-pip-obstacle="thread-summary-panel-popover"]) {
+ --color-surface:var(--yn-input)!important;
+ --app-color-background-surface:var(--yn-input)!important;
+ --color-surface-card:var(--yn-input)!important;
+ --color-surface-elevated:var(--yn-input)!important;
+ --color-surface-secondary:var(--yn-sidebar)!important;
+ --color-background-card:var(--yn-input)!important;
+ background:var(--yn-input)!important;color:var(--yn-ink)!important;
+ border-color:var(--yc-edge)!important;
+ box-shadow:inset 0 0 0 1px var(--yc-edge),0 8px 24px #0001!important;
+}
+html[data-yn-cx-active] :is([data-summary-panel-variant],[data-pip-obstacle="thread-summary-panel-popover"]) :is(.bg-surface-card,.bg-surface,.bg-surface-elevated){
+ background-color:var(--yn-input)!important;color:var(--yn-ink)!important
+}
+html[data-yn-cx-active] [data-summary-panel-variant] :is(hr,.border-default,.border-subtle){border-color:var(--yc-edge)!important}
+html[data-yn-cx-active] [data-summary-panel-variant] :is(button,[role=button],a[href]):hover:not(:disabled){
+ background-color:var(--yc-hover)!important
+}
+
+/* The framed outer editor owns the translucent fill. The inner native
+   composer paints an independent blur, pseudo-elements and colour tokens. */
+html[data-yn-cx-active] :is([data-yc-editor],[data-composer-surface-variant],[data-codex-composer-root],[data-composer-footer-responsive]){
+ --composer-mode-color:var(--yn-ink)!important;
+ --composer-dropdown-label-color:var(--yn-ink)!important;
+ --composer-dropdown-label-value-color:var(--yn-ink)!important;
+ --composer-editor-placeholder-opacity:1!important;
+ --opacity-composer-placeholder:1!important;
+ --composer-reply-background:var(--yn-sidebar)!important;
+ --color-text-toolbar-action:var(--yc-weak)!important;
+ --color-background-composer-action-bar:transparent!important;
+ --composer-background-color:var(--yn-input)!important;
+ --composer-layout-surface-background:var(--yn-input)!important;
+ --composer-layout-surface-fill:var(--yn-input)!important;
+ --composer-layout-surface-backdrop-filter:none!important;
+ --color-surface:var(--yn-input)!important;
+ --app-color-background-surface:var(--yn-input)!important;
+}
+html[data-yn-cx-active] [data-yc-editor] :is([data-composer-surface-variant],[data-composer-layout],[data-composer-appearance],[data-composer-footer-responsive],[data-codex-composer-root],.bg-composer-surface,.bg-composer-action-bar) {
+ --composer-background-color:transparent!important;
+ --composer-layout-surface-background:transparent!important;
+ --composer-layout-surface-fill:transparent!important;
+ --composer-layout-surface-shadow:none!important;
+ --color-background-composer-surface:transparent!important;
+ background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+html[data-yn-cx-active] [data-yc-editor] [data-composer-surface-variant]{border-color:transparent!important}
+html[data-yn-cx-active] [data-yc-editor] :is([contenteditable=true],textarea,.ProseMirror){
+ color:var(--yn-ink)!important;-webkit-text-fill-color:var(--yn-ink)!important;caret-color:var(--yn-accent)!important
+}
+html[data-yn-cx-active] [data-yc-editor] [data-placeholder]::before,
+html[data-yn-cx-active] [data-yc-editor] [data-placeholder]::after,
+html[data-yn-cx-active] [data-yc-editor] textarea::placeholder,
+html[data-yn-cx-active] [data-yc-editor] :is(.placeholder,[data-slate-placeholder],[data-composer-placeholder]){
+ color:var(--yc-weak)!important;-webkit-text-fill-color:var(--yc-weak)!important;opacity:1!important
+}
+html[data-yn-cx-active] [data-yc-editor] :is(.bg-composer-primary,button[type=submit],button[aria-label="发送"],button[aria-label="Send"],button[aria-label="发送消息"]):not(:disabled){
+ color:var(--yn-onAccent)!important;background-color:var(--yn-accent)!important;
+ --button-text-color:var(--yn-onAccent)!important;--button-background-color:var(--yn-accent)!important
+}
+
+/* Use the foreground of the actual control, including icons using
+   currentColor. Leave destructive, permissions, status and diff colours alone. */
+html[data-yn-cx-active] :is([data-yc-editor],[data-summary-panel-variant],[data-app-shell-titlebar],[data-app-shell-main-titlebar],[data-app-shell-header-toolbar],[data-app-navigation-rail],aside[data-app-shell-left-panel-appearance],aside.app-shell-left-panel,#app-shell-sidebar,[role=menu]:has(#yanami-cx-menu)){
+ --color-text-toolbar-action:var(--yc-weak)!important;
+ --color-text-primary-outline-hover:var(--yn-ink)!important;
+ --color-text-primary-ghost-hover:var(--yn-ink)!important;
+ --color-background-primary-ghost-active:var(--yc-hover)!important;
+ --color-background-secondary-outline-hover:var(--yc-hover)!important;
+ --color-text-secondary-soft-alpha:var(--yn-ink)!important;
+ --color-border-primary-outline:var(--yc-edge)!important;
+ --color-text-mode-toggle-inactive:var(--yc-weak)!important;
+ --color-text-secondary-ghost:var(--yc-weak)!important;
+}
+html[data-yn-cx-active] :is([data-summary-panel-variant],[data-app-shell-titlebar],[data-app-shell-main-titlebar],[data-app-shell-header-toolbar],aside[data-app-shell-left-panel-appearance],aside.app-shell-left-panel,#app-shell-sidebar,[data-app-navigation-rail],[data-yc-editor])
+ :is(.text-default,.text-primary,.text-emphasis,.text-token-foreground,.text-secondary-ghost,.text-primary-ghost,.text-toolbar-action,.conversation-header-control){
+ color:var(--yn-ink)!important
+}
+html[data-yn-cx-active] :is([data-yc-host],[data-summary-panel-variant],[data-app-shell-titlebar],[data-app-shell-main-titlebar],aside[data-app-shell-left-panel-appearance],#app-shell-sidebar,[data-app-navigation-rail])
+ :is(.text-secondary,.text-tertiary,.text-token-description-foreground,.text-token-text-secondary,.text-token-text-tertiary,.text-codex-description):not(pre *,[data-code-block-source] *){
+ color:var(--yc-weak)!important
+}
+html[data-yn-cx-active] :is([data-app-shell-titlebar],[data-app-shell-main-titlebar],[data-app-shell-header-toolbar],aside[data-app-shell-left-panel-appearance],aside.app-shell-left-panel,#app-shell-sidebar,[data-app-navigation-rail],[data-summary-panel-variant])
+ :is(button,[role=button]):not(:disabled,[aria-disabled=true],[data-variant=danger],[data-color=danger],[data-variant=solid],[aria-pressed=true],.bg-accent-solid,.bg-primary-solid,.bg-neutral-solid,.text-danger){
+ --button-text-color:var(--yn-ink)!important;--button-text-color-hover:var(--yn-ink)!important;
+ --button-icon-color:var(--yc-weak)!important;color:var(--yn-ink)!important
+}
+html[data-yn-cx-active] [data-user-message-bubble],
+html[data-yn-cx-active] [data-user-message-bubble] :is([data-markdown-text-tone=user-message],.text-user-message,.whitespace-pre-wrap,.whitespace-pre-line,.break-words,.text-prose,[data-message-text],p):not(pre *,code *){
+ --color-text-user-message:var(--yn-ink)!important;--user-message-text-color:var(--yn-ink)!important;
+ color:var(--yn-ink)!important
+}
+html[data-yn-cx-active] [data-yc-host] :is(.markdown,[data-markdown-text-tone],[data-message-author-role=assistant],[data-local-conversation-final-assistant],[data-turn-response])
+ :is(a[href],.text-link-primary,[data-file-link],[data-link],[role=link],.text-token-text-link-foreground):not(pre *,[data-code-block-source] *,[role=dialog] *){
+ --link-primary-text-color:var(--yc-link)!important;
+ --link-primary-text-color-hover:var(--yn-ink)!important;
+ color:var(--yc-link)!important;text-decoration:underline;
+ background-color:color-mix(in srgb,var(--yn-canvas) 90%,transparent);box-decoration-break:clone;
+ border-radius:3px;text-underline-offset:.2em;
+ text-decoration-color:color-mix(in srgb,currentColor 52%,transparent);
+}
+html[data-yn-cx-active] [data-yc-host] :is(.markdown,[data-markdown-text-tone],[data-local-conversation-final-assistant],[data-message-author-role=assistant],[data-turn-response]) :is(a[href],.text-link-primary,[role=link]) :is(span,svg,code):not(pre *){
+ color:inherit!important
+}
+html[data-yn-cx-active] [data-yc-host] :is(.markdown,[data-local-conversation-final-assistant],[data-message-author-role=assistant]) :is(a[href],.text-link-primary,[role=link]):hover{color:var(--yn-ink)!important}

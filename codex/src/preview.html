@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file: data: blob:; form-action 'none'; base-uri 'none'">
+<title>八奈见 · Codex 内嵌版试用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f5;color:#242627;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+body>section{height:100dvh;display:grid;grid-template-columns:260px 1fr;overflow:hidden}
+button,textarea{color:inherit;font:inherit;border:none;background:none}button{cursor:pointer}
+svg{flex:none}aside{position:relative;display:flex;flex-direction:column;padding:0 15px 12px 12px;gap:4px;background:#ededeb}
+.brand{display:flex;align-items:center;height:62px;gap:10px;padding:0 11px;font:650 21px/1 system-ui}
+.brand svg{width:23px;height:23px}
+aside>button,.brand+button,.sample-number{display:flex;align-items:center;gap:10px;text-align:left;border-radius:8px;padding:9px 11px}
+aside>button:hover,header button:hover,.account:hover,[role=menuitem]:hover{background:#80808024}
+aside h3{margin:24px 10px 4px;font:500 12px/1.5 system-ui;color:var(--yn-muted,#656565)}
+aside .sample-number{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;font-size:13px}
+#chooser{border:1px solid color-mix(in srgb,currentColor 23%,transparent);color:var(--yn-accent,#34558d)}
+#chooser kbd{font:12px system-ui;margin-left:auto;color:var(--yn-muted,#656565)}
+#account.account{display:flex;align-items:center;padding:10px;gap:10px;margin-top:7px;border-radius:8px}
+.initial{display:grid;place-items:center;background:var(--yn-accent,#4978b1);color:var(--yn-onAccent,#fff);font:600 12px/1 system-ui;border-radius:50%;width:25px;height:25px}
+.account span:last-child{margin-left:auto}
+#profile{position:fixed;bottom:60px;left:12px;z-index:50;width:238px;padding:7px;background:var(--yn-input,#fff);color:var(--yn-ink,#23272b);border-radius:14px;box-shadow:0 16px 70px #0004,0 0 0 1px #8883}
+#profile[hidden]{display:none}
+#profile>[role=menuitem]{display:flex;width:100%;align-items:center;font:500 14px/1.3 -apple-system,"PingFang SC",sans-serif;gap:9px;padding:7px 10px;border-radius:7px}
+#profile hr{border:none;border-bottom:1px solid #8884;margin:5px}
+#profile kbd{margin-left:auto;font:13px system-ui;opacity:.65}
+main{position:relative;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:white}
+main>header{height:46px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 23px;font-size:13px;gap:10px}
+header strong{font-weight:550}header span{display:flex;gap:14px;align-items:center;color:var(--yn-muted,#777);font-size:12px}
+header button{display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:12px;border-radius:7px}
+#sample{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#sample>section{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+#sample [data-home-feed-composer]{display:contents}
+#sample form{width:100%;margin:0}
+#sample .stack:not([data-yc-hero]){width:min(720px,90%);margin:0 auto}
+#sample .card{width:100%;background:#f7f7f7;border-radius:17px;box-shadow:0 0 0 1px #8883;min-height:116px;border:1px solid transparent}
+#sample .tools{display:flex;align-items:center;padding:6px 11px 10px;gap:16px;color:var(--yn-muted,#565656);font-size:12px}
+#sample .tools span{display:inline-flex;align-items:center;gap:5px}
+#sample .tools span:nth-last-child(2){margin-left:auto}
+#sample .tools button{display:grid;place-items:center;padding:0;width:30px;height:30px;border-radius:50%;color:white;background:#335488}
+#sample textarea{display:block;width:100%;height:76px;resize:none;padding:16px 15px;outline:none;font-size:15px}
+#sample .project{display:flex;align-items:center;gap:8px;color:var(--yn-muted,#555);margin:13px 4px 0;font-size:12px}
+#sample .project span{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;background:var(--yn-input,#f0f0f0);border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:var(--yn-button-radius,7px)}
+#sample .thread-scroll-container{flex:1;overflow:auto;min-height:0}
+#sample .log{max-width:770px;padding:54px 20px 35px;margin:0 auto;font-size:15px;line-height:1.85}
+#sample .prompt-row{margin-bottom:29px}
+#sample .user{margin:0 0 0 auto;width:fit-content;max-width:70%;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#8a909520;border-radius:21px}
+#sample .user-actions{display:flex;align-items:center;justify-content:flex-end;color:var(--yn-ink,#303030);gap:11px;font-size:12px;padding:7px 8px 0}
+#sample .user-actions svg{opacity:.78}
+#sample .answer h2{font-size:21px;margin:17px 0 9px}#sample pre{padding:17px;font:14px/1.65 ui-monospace,monospace;overflow:auto}
+#sample [data-yn-activity]{font-size:13px}#sample .composer-foot{width:min(730px,94%);margin:0 auto 25px}
+@media(max-width:950px){body>section{grid-template-columns:195px 1fr}#chooser kbd{display:none}}
+@media(max-width:780px){body>section{grid-template-columns:1fr}aside{display:none}header span{font-size:0}}
+/* The demo intentionally retains a light native palette under dark skins. */
+:root{--color-surface-card:#f7f6f2;--color-surface-elevated-secondary:#eeede9;--color-text-secondary-ghost:#242526;--color-text-user-message:#292929;--link-primary-text-color:#265e41}
+.text-link-primary{color:var(--link-primary-text-color)}
+.text-user-message{color:var(--color-text-user-message)}
+.text-secondary-ghost{color:var(--color-text-secondary-ghost)}
+#sample [data-composer-surface-variant]{border-radius:inherit;background:var(--color-surface-elevated-secondary)}
+#summary{position:fixed;top:57px;right:10px;width:min(300px,calc(100vw - 32px));z-index:3}
+#summary section{padding:10px 12px 13px;background:var(--color-surface-card);box-shadow:0 5px 22px #0002;border-radius:16px;font-size:13px}
+#summary .summary-title,#summary .summary-line{display:flex;align-items:center;gap:10px;padding:6px 8px}
+#summary .summary-title{justify-content:space-between;font-weight:550}
+#summary hr{border:0;border-top:1px solid #80808055;margin:8px}
+#summary a{text-decoration:none}
+#dismiss{font-size:18px;line-height:1.15;padding:0 4px}
+</style>
+</head><body>
+<section id="example-shell">
+<aside data-app-shell-left-panel-appearance="default">
+<div class="brand"><i data-icon="window"></i>Codex</div>
+<button id="new"><i data-icon="pen"></i>新聊天</button>
+<button id="thread"><i data-icon="chat"></i>对话示例</button>
+<button id="film"><i data-icon="play"></i>播放开场</button>
+<h3>项目</h3><div class="sample-number"><i data-icon="folder"></i>海边手记</div>
+<h3>最近</h3>
+<button class="sample-number" data-scene="thread">整理相册的图注</button>
+<button class="sample-number" data-scene="home">新对话</button>
+<div style="flex:1"></div>
+
+<button class="account text-secondary-ghost" data-variant="ghost" data-color="secondary" id="account" aria-haspopup="menu" aria-expanded="false"><span class="initial">M</span><span>MyTeam</span><span>⌃</span></button>
+</aside>
+<main data-app-shell-main-surface="default"><header data-app-shell-main-titlebar><strong>新对话</strong>
+<span data-app-shell-header-toolbar>离线试用 · 不连接账号<button id="sources" aria-label="输出内容与来源" title="输出内容与来源" aria-pressed="false" data-thread-summary-panel-toggle><i data-icon="sliders"></i></button><button id="show"><i data-icon="palette"></i>换肤</button></span></header>
+<div id="sample"></div></main>
+</section>
+<div data-thread-summary-card-host id="summary" hidden>
+ <section class="group/summary-panel bg-surface-card" data-summary-panel-variant="summary" data-summary-panel-density="compact">
+ <div class="summary-title"><span class="text-secondary">输出内容</span><button class="text-secondary-ghost" title="收起" id="dismiss" aria-label="收起摘要">×</button></div>
+ <div class="text-default summary-line"><i data-icon="pen"></i>创建输出内容</div><hr class="border-default">
+ <div class="summary-title text-secondary">来源</div>
+ <div class="text-secondary summary-line"><i data-icon="folder"></i>海边手记 · 照片</div>
+ <div class="text-secondary summary-line"><i data-icon="window"></i>相册排版.css</div>
+ <a class="text-link-primary summary-line" href="#example-note"><i data-icon="branch"></i>查看全部</a>
+ </section>
+</div>
+<div role="menu" id="profile" hidden>
+<div role="menuitem" aria-disabled="true"><i data-icon="window"></i>显示迷你界面<kbd>⌥Space</kbd></div>
+<div role="menuitem" aria-disabled="true"><i data-icon="folder"></i>工作空间设置</div>
+<div role="menuitem" aria-disabled="true"><i data-icon="sliders"></i>个性化</div>
+<div role="menuitem" aria-disabled="true"><i data-icon="profile"></i>个人资料</div>
+<div role="menuitem" aria-disabled="true"><i data-icon="settings"></i>设置<kbd>⌘,</kbd></div></div>
+<script>
+'use strict';
+const icons={
+window:'M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M9 3v18',
+pen:'M13 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-7M9 11l9-9 4 4-9 9-5 1Z',
+chat:'M6 4h12q3 0 3 3v8q0 3-3 3h-7l-7 4 1-4q-2 0-2-3V7q0-3 3-3M8 9h8m-8 4h5',
+folder:'M2 7q0-2 2-2h6l2 3h8q2 0 2 2v8q0 2-2 2H4q-2 0-2-2ZM2 10h19',
+palette:'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 2-3 2 2 0 0 1 2-3h1a3 3 0 0 0 3-3 9 9 0 0 0-9-9M7 12h.5M10 8h.5M15 8h.5M17 12h.5',
+play:'M6 4v16l14-8z',sliders:'M4 5h7m4 0h5M11 3v4M4 12h12m0-2v4m0-2h4M4 19h4m0-2v4m0-2h12',
+profile:'M12 2a10 10 0 1 0 .1 0M12 6a3 3 0 1 0 .1 0M6 19q6-10 12 0',
+settings:'M12 2l8 5v10l-8 5-8-5V7ZM12 9a3 3 0 1 0 .1 0',
+plus:'M4 12h16M12 4v16',send:'M12 20V4m-7 7 7-7 7 7',branch:'M6 4v14m0-4q12 0 12-8M6 18a2 2 0 1 0 .1 0M18 2a2 2 0 1 0 .1 0'};
+const icon=k=>'<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
+const $=q=>document.querySelector(q);
+for(const i of document.querySelectorAll('[data-icon]'))i.outerHTML=icon(i.dataset.icon);
+const cfg=__DEMO__;
+const mount=__SKIN__;
+for(const row of Object.values(cfg.catalog.variants)){
+ const file=new URL('assets/'+row.hero,location.href).href;
+ cfg.thumbs[row.hero]=file;
+}
+function summary(on){
+ $('#summary').hidden=!on;
+ $('#sources').setAttribute('aria-pressed',String(on));
+}
+$('#sources').onclick=()=>summary($('#summary').hidden);
+$('#dismiss').onclick=()=>summary(false);
+function render(mode,text=''){
+ const home=mode==='home';
+ summary(!home&&window.innerWidth>=1660);
+ const editor='<form data-composer-placement="'+mode+'"><div class="card" data-codex-composer-root><div class="ComposerLayoutRoot-XCKS7O ComposerSurface-kBJVbE" data-composer-surface-variant="default" data-composer-layout="normal" data-composer-appearance="default"><textarea placeholder="和 Codex 一起工作" aria-label="消息"></textarea><div class="tools" data-composer-footer-responsive>'+icon('plus')+'<span class="text-secondary-ghost">本地项目</span><span class="text-secondary">自动</span><button aria-label="发送" type="submit">'+icon('send')+'</button></div></div></div></form>';
+ $('#sample').innerHTML=home?'<section data-home-feed-viewport><div class="stack"><div data-home-feed-composer>'+editor+'<div class="project"><span>'+icon('folder')+'海边手记</span><span>'+icon('branch')+'main</span></div></div></div></section>':
+ '<div class="thread-scroll-container"><div class="log"><div class="prompt-row" data-local-conversation-user-anchor="true"><div data-message-author-role="user"><div data-user-message-bubble="true" data-user-message-has-prompt="true" class="user bg-user-message text-user-message"></div><div class="user-actions"><time>14:57</time><svg aria-label="复制图标示例" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="11" height="12" rx="3"/><path d="M7 6V5q0-3 3-3h4q3 0 3 3v6q0 3-3 3"/></svg></div></div></div><div class="answer" data-message-author-role="assistant"><div data-yn-activity>已整理 12 张照片</div><h2>海边手记</h2><p>地点放在左边，拍摄日期靠右。这样即使标题长短不同，整页的时间也能对齐。</p><pre><code>.caption {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n}</code></pre><p id="example-note">样式保存在 <a class="text-link-primary" href="#example-note">相册排版.css</a>，可以在右侧查看来源。</p></div></div></div><div class="composer-foot">'+editor+'</div>';
+ if(!home) $('.user').textContent=text||'给相册加上拍摄地点和日期。';
+ $('header strong').textContent=home?'新对话':'整理相册的图注';
+ document.querySelectorAll('[data-scene]').forEach(n=>n.setAttribute('aria-current',n.dataset.scene===mode?'page':'false'));
+ $('form').onsubmit=e=>{e.preventDefault();render('thread',$('textarea').value)};
+}
+render('home');mount(cfg);
+const api=window.__YANAMI_CX_V3__;
+document.addEventListener('click',e=>{if(e.target.closest('#yanami-cx-menu'))$('#profile').hidden=true},true);
+const toggleMenu=on=>{$('#profile').hidden=!on;$('#account').setAttribute('aria-expanded',String(on))};
+$('#account').onclick=()=>toggleMenu($('#profile').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('#account'))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+$('#new').onclick=()=>render('home');$('#thread').onclick=()=>render('thread');
+for(const n of document.querySelectorAll('[data-scene]'))n.onclick=()=>render(n.dataset.scene);
+$('#show').onclick=()=>api.show();
+$('#film').onclick=()=>api.replay();
+if(location.hash==='#thread')render('thread');
+if(location.hash==='#gallery')api.show();
+</script></body></html>

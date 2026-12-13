@@ -1,3 +1,14 @@
+# 八奈见杏菜 · macOS 桌面皮肤
+
+| 应用 | 安装包 | 使用说明 | 预览 |
+| --- | --- | --- | --- |
+| Codex | [3.0.2](https://github.com/Aron1010/yanami-skin-plugin/releases/tag/codex-v3.0.2) | [安装、切换与停用](codex/README.md) | [十套对话页](codex/预览/十套对话对照.jpg) |
+| DeepSeek Harness | [1.0.0](https://github.com/Aron1010/yanami-skin-plugin/releases/tag/v1.0.0) | [安装与切换](#安装与切换macos) | [十套桌面](十套桌面实拍.jpg) |
+
+Codex 版在 `codex/` 目录中，适用于 Apple 芯片 Mac。启用后，每次冷启动会自动重开一次，通过本机调试管道加载主题。切换主题即时生效。下方说明适用于 DeepSeek Harness。
+
+---
+
 # 八奈见杏菜 · DeepSeek Harness 桌面皮肤 (`v1.0.0`)
 
 为 macOS 版 **DeepSeek Harness** 打造的原生 Cordis 外观插件：内置独立 **「设置 → 主题皮肤」** 双列可视化画廊，包含 **10 套八奈见杏菜 4K 定制主题**（5 暗、5 浅）与 **1 个 DeepSeek 宿主原版** 一键切回入口。
