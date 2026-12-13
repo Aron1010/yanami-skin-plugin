@@ -1,0 +1,183 @@
+/* A short title sequence in the desktop content window. */
+.yn-opening {
+  position:fixed!important;inset:0!important;margin:0!important;padding:0!important;
+  border:none!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;
+  overflow:hidden!important;isolation:isolate;z-index:2147483600;pointer-events:auto;cursor:pointer;
+  user-select:none;-webkit-app-region:no-drag;touch-action:none;
+  background:var(--yo-base);color:var(--yo-text);direction:ltr;
+  animation:yo-finish var(--yo-run) ease both;
+}
+.yn-opening::backdrop{background:transparent;pointer-events:none}
+.yn-opening * { pointer-events:none;box-sizing:border-box; }
+.yn-opening .yo-stage,.yn-opening .yo-frame,.yn-opening .yo-shade,.yn-opening .yo-air { position:absolute;inset:0;overflow:hidden; }
+.yn-opening .yo-stage { background:var(--yo-base); }
+.yn-opening .yo-frame { container-type:size; }
+.yn-opening[data-center=true] .yo-frame { left:21%;mask-image:linear-gradient(90deg,transparent,#000 32%); }
+.yn-opening .yo-camera {
+  position:absolute;width:max(100cqw,177.77778cqh);height:max(100cqh,56.25cqw);
+  left:var(--yo-x);top:var(--yo-y);translate:calc(-1 * var(--yo-x)) calc(-1 * var(--yo-y));
+  transform-origin:var(--yo-x) var(--yo-y);
+  animation:yo-camera var(--yo-run) cubic-bezier(.22,.62,.23,1) both;
+}
+.yn-opening img.yo-art { display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover; }
+.yn-opening .yo-shade {
+  --direction:90deg;
+  background:linear-gradient(var(--direction),color-mix(in srgb,var(--yo-base) 91%,transparent),color-mix(in srgb,var(--yo-base) 76%,transparent) 24%,transparent 59%);
+}
+.yn-opening[data-copy=right] .yo-shade { --direction:270deg; }
+.yn-opening .yo-spark { position:absolute;left:var(--yo-glintX);top:var(--yo-glintY);width:8%;aspect-ratio:1;translate:-50% -50%;
+  animation:yo-flash var(--yo-run) linear both; }
+.yn-opening .yo-ray { position:absolute;inset:0;display:block;background:white;clip-path:polygon(50% 0,54% 43%,100% 50%,54% 55%,50% 100%,46% 55%,0 50%,46% 43%); }
+.yn-opening .yo-ray+.yo-ray { transform:rotate(45deg) scale(.45); }
+.yn-opening .yo-copy {
+  position:absolute;left:8.5%;top:50%;transform:translateY(-49%);text-align:left;
+  width:max-content;max-width:43vw;text-shadow:0 1px 16px var(--yo-base);
+}
+.yn-opening[data-copy=right] .yo-copy{left:auto;right:7.8%}
+.yn-opening .yo-byline { display:flex;align-items:center;gap:1.2vw;font:650 clamp(11px,1.12vw,22px)/1.3 -apple-system,BlinkMacSystemFont,sans-serif;
+  letter-spacing:.34em;color:var(--yo-accent);white-space:pre; }
+.yn-opening .yo-roman { animation:yo-roman var(--yo-run) ease both; }
+.yn-opening .yo-pins { display:grid;gap:.29em;width:2.26em;transform:rotate(-14deg); }
+.yn-opening .yo-pin { display:block;height:.24em;background:var(--yo-accent);border-radius:.3em;animation:yo-pin var(--yo-run) ease both; }
+.yn-opening .yo-pin+.yo-pin { width:87%;background:var(--yo-second);animation-delay:calc(var(--yo-run)*.032); }
+.yn-opening .yo-name { font:700 min(6.1vw,12vh)/1.18 "Songti SC","Hiragino Mincho ProN","STSong",serif;letter-spacing:.075em;
+  margin:.27em 0 .04em -.02em;white-space:nowrap;color:var(--yo-text); }
+.yn-opening .yo-letter { display:inline-block;animation:yo-ink var(--yo-run) cubic-bezier(.22,.79,.22,1) calc(var(--nth)*var(--yo-run)*.032) both; }
+.yn-opening .yo-flourish { width:min(32.5vw,64vh);color:var(--yo-accent); }
+.yn-opening .yo-flourish svg { display:block;width:100%;height:auto;overflow:visible; }
+
+.yn-opening .yo-greeting { margin-top:.65em;letter-spacing:.09em;font:500 clamp(15px,1.62vw,36px)/1.6 "PingFang SC",sans-serif;
+  color:var(--yo-text);animation:yo-greet var(--yo-run) ease both;text-wrap:balance; }
+.yn-opening .yo-skip { position:absolute;bottom:4%;left:8.5%;font:500 clamp(11px,1vw,14px)/1.5 -apple-system,"PingFang SC",sans-serif;letter-spacing:.1em;opacity:.7;text-shadow:0 1px 10px var(--yo-base); }
+.yn-opening[data-copy=right] .yo-skip { left:auto;right:7.8%; }
+.yn-opening .yo-bit { position:absolute;display:block;left:var(--px);top:var(--py);width:var(--sz);aspect-ratio:1;border-radius:50%;
+  background:var(--yo-shine);box-shadow:0 0 12px 2px var(--yo-shine);opacity:0;
+  animation:yo-drift calc(var(--yo-run)*.68) ease-in-out calc(var(--yo-run)*var(--wait)) both; }
+.yn-opening .yo-bit:nth-child(even){width:calc(var(--sz)*.53);background:#fff;}
+.yn-opening[data-scene=rain] .yo-bit { width:1px;height:6vh;background:linear-gradient(transparent,#deefff);border-radius:0;box-shadow:none;animation-name:yo-rain; }
+.yn-opening[data-scene=glass] .yo-bit,.yn-opening[data-scene=sea] .yo-bit { width:calc(var(--sz)*2.6);border:1px solid #ffffffcd;background:radial-gradient(circle at 25% 25%,#fff 0 4%,transparent 12% 68%,#ffffff9c);box-shadow:0 0 6px #bcecff8a; }
+.yn-opening[data-scene=maple] .yo-bit { width:calc(var(--sz)*3);clip-path:polygon(51% 0,61% 35%,90% 21%,80% 52%,100% 52%,59% 76%,46% 100%,49% 77%,0 59%,26% 53%,7% 20%,41% 37%);background:#bd4021;animation-name:yo-fall; }
+.yn-opening[data-scene=vinyl] .yo-bit:not(:empty) {color:#ffe3d2;font:500 3.5vh/1 Georgia;background:none;box-shadow:none;}
+.yn-opening[data-scene=primary] .yo-bit { border-radius:0;box-shadow:none;width:2.4vmin;background:#b52e19; }
+.yn-opening[data-scene=primary] .yo-bit:nth-child(even){background:#f6c52a;border-radius:50%;}
+.yn-opening[data-scene=primary] .yo-bit:nth-child(3n){background:#204f9f;clip-path:polygon(50% 0,100% 100%,0 100%);}
+.yn-opening[data-scene=paper] .yo-bit,.yn-opening[data-scene=night] .yo-bit {width:calc(var(--sz)*1.9);background:var(--yo-shine);clip-path:polygon(50% 0,65% 36%,100% 50%,65% 61%,50% 100%,37% 63%,0 50%,37% 36%)}
+/* Keep the full-window layers on the compositor. Curtains open independently,
+   while the paired translations crop the final frame without a moving mask. */
+.yn-opening .yo-pane {position:absolute;inset:0;overflow:hidden;contain:paint}
+.yn-opening .yo-camera {will-change:transform;backface-visibility:hidden}
+.yn-opening .yo-stage {isolation:isolate}
+.yn-opening .yo-covers {position:absolute;inset:0;overflow:hidden;display:flex}
+.yn-opening .yo-covers>div {
+  position:absolute;top:0;bottom:0;width:50.2%;background-color:var(--yo-base);
+  background-image:radial-gradient(ellipse 77% 68% at var(--edge) 48%,color-mix(in srgb,var(--yo-accent) 14%,transparent),transparent),
+    linear-gradient(115deg,transparent,color-mix(in srgb,var(--yo-second) 3%,transparent) 62%,transparent);
+  animation:yo-curtain var(--yo-run) linear both;
+}
+.yn-opening .yo-west {--edge:100%;--out:-101%;left:0}
+.yn-opening .yo-east {--edge:0%;--out:101%;right:0}
+.yn-opening .yo-covers>div:after {content:"";position:absolute;top:0;bottom:0;left:var(--edge);width:3px;background:var(--yo-accent);
+  transform:translateX(-50%);box-shadow:0 0 24px var(--yo-accent);animation:yo-filigree var(--yo-run) linear both;}
+.yn-opening .yo-seal {position:absolute;width:clamp(122px,24vmin,275px);aspect-ratio:1;left:50%;top:47%;translate:-50% -50%;
+  animation:yo-seal var(--yo-run) linear both;color:var(--yo-accent)}
+.yn-opening .yo-dial {position:absolute;inset:0}
+.yn-opening .yo-orbit {position:absolute;inset:0;animation:yo-spin var(--yo-run) linear both}
+.yn-opening .yo-emblem {position:absolute;inset:21%;animation:yo-breathe var(--yo-run) ease-out both}
+.yn-opening .yo-star {fill:currentColor}
+.yn-opening .yo-seal svg,.yn-opening .yo-sign svg {display:block;width:100%;height:100%;overflow:visible}
+.yn-opening .yo-sceneTitle {position:absolute;top:110%;width:220%;left:-60%;text-align:center;font:600 clamp(16px,2.25vmin,29px)/1.4 "Songti SC","Hiragino Mincho ProN",serif;color:var(--yo-text);letter-spacing:.45em;padding-left:.45em;
+  animation:yo-caption var(--yo-run) ease both}
+.yn-opening .yo-line {position:absolute;top:50%;width:min(102%,18vw);height:1px;
+  background:linear-gradient(90deg,transparent,currentColor);animation:yo-line var(--yo-run) ease both;transform-origin:right center}
+.yn-opening .yo-line:after{content:"";width:7px;height:7px;background:currentColor;position:absolute;right:0;top:-3px;transform:rotate(45deg)}
+.yn-opening .yo-line.a {right:106%}
+.yn-opening .yo-line.b {left:106%;rotate:180deg}
+.yn-opening .yo-flourish {position:relative}
+.yn-opening .yo-stroke {overflow:hidden;position:relative;width:87%;animation:yo-write var(--yo-run) ease both;}
+.yn-opening .yo-stroke>svg {animation:yo-draw var(--yo-run) ease both;}
+.yn-opening .yo-stroke>svg path {stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+.yn-opening .yo-sign {position:absolute;right:1%;top:50%;width:12%;aspect-ratio:1;translate:0 -50%;animation:yo-stamp var(--yo-run) ease both}
+.yn-opening .yo-sign svg {stroke-width:4}
+.yn-opening .yo-radiance {position:absolute;left:var(--yo-glintX);top:var(--yo-glintY);width:6.8%;aspect-ratio:1;translate:-50% -50%}
+.yn-opening .yo-wave,.yn-opening .yo-halo {position:absolute;inset:0;border:1px solid var(--yo-shine);border-radius:50%;animation:yo-echo var(--yo-run) ease-out both}
+.yn-opening .yo-wave+.yo-wave {animation-delay:calc(var(--yo-run)*.043)}
+.yn-opening .yo-halo {inset:auto;aspect-ratio:1;width:10.6%;left:33.8%;top:42.4%;
+  border:2px solid #f4cf82;border-top-color:transparent;border-right-color:#ffffffa1;box-shadow:0 0 10px #f4c47555;
+  animation:yo-lensring var(--yo-run) ease both}
+.yn-opening .yo-reflection {position:absolute;width:10.6%;aspect-ratio:1;left:33.8%;top:42.4%;border-radius:50%;overflow:hidden}
+.yn-opening .yo-sheen {position:absolute;inset:-20%;background:linear-gradient(116deg,transparent 34%,#fff1 36%,#fff8 40%,transparent 44%,#fff3 47%,#ffffcf80 49%,transparent 56%);animation:yo-lens var(--yo-run) ease-in-out both}
+.yn-opening .yo-glow {position:absolute;translate:-50% -50%;width:20%;aspect-ratio:1;background:radial-gradient(closest-side,#fffbc4c2,#ffc56655 26%,transparent 92%);animation:yo-glow var(--yo-run) ease both}
+.yn-opening .yo-glow .yo-ray {inset:34%}
+.yn-opening[data-scene=night] .yo-glow,.yn-opening[data-scene=lens] .yo-glow,.yn-opening[data-scene=lantern] .yo-glow {width:34%}
+.yn-opening[data-scene=paper] .yo-glow,.yn-opening[data-scene=sea] .yo-glow,.yn-opening[data-scene=glass] .yo-glow {background:radial-gradient(closest-side,#fff9,#fffeea55 36%,transparent 90%)}
+.yn-opening .yo-camera .yo-spark {filter:none;background:radial-gradient(closest-side,#fff,#ffe8ac66 24%,transparent 85%)}
+.yn-opening .yo-skip {animation:yo-skip var(--yo-run) ease both}
+.yn-opening .yo-copy,.yn-opening .yo-shade,.yn-opening .yo-air {animation:yo-clear var(--yo-run) ease both}
+.yn-opening.yo-docking {background:transparent}
+.yn-opening.yo-docking .yo-pane {animation:yo-inset var(--yo-run) linear both}
+.yn-opening.yo-docking .yo-stage {animation:yo-counter var(--yo-run) linear both}
+@keyframes yo-finish {0%,91%{opacity:1}100%{opacity:0}}
+@keyframes yo-skip {0%,3%{opacity:0}13%,78%{opacity:.68}90%,100%{opacity:0}}
+@keyframes yo-curtain {
+  0%,14%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.63,0,.23,1)}
+  33%,100%{transform:translate3d(var(--out),0,0)}
+}
+@keyframes yo-seal {
+  0%{transform:scale(.82);opacity:.42;animation-timing-function:cubic-bezier(.15,.71,.2,1)}
+  11%{transform:scale(1);opacity:1}
+  15%{transform:scale(1.03);opacity:1;animation-timing-function:ease-in}
+  23%,100%{transform:scale(1.48);opacity:0}
+}
+@keyframes yo-spin{0%{transform:rotate(-110deg)}21%,100%{transform:rotate(48deg)}}
+@keyframes yo-breathe{0%{transform:translateY(6%) rotate(-14deg) scale(.76)}10%{transform:translateY(-2%) rotate(5deg) scale(1.06)}15%,100%{transform:none}}
+@keyframes yo-filigree{0%,14%{opacity:0}19%,24%{opacity:.98}33%,100%{opacity:0}}
+@keyframes yo-line{0%{transform:scaleX(.08);opacity:0}10%,16%{transform:scaleX(1);opacity:.8}21%,100%{transform:scaleX(.35);opacity:0}}
+@keyframes yo-caption{0%,1%{opacity:0;transform:translateY(.6em)}8%,16%{opacity:1;transform:none}20%,100%{opacity:0}}
+@keyframes yo-camera {
+  0%,14%{transform:translate3d(0,0,0) scale(1.24);animation-timing-function:cubic-bezier(.18,.6,.32,.95)}
+  69%{transform:translate3d(0,0,0) scale(1.016);animation-timing-function:cubic-bezier(.42,0,.23,1)}
+  96%,100%{transform:translate3d(var(--yo-dx,0),var(--yo-dy,0),0) scale(var(--yo-end,1))}
+}
+@keyframes yo-inset {
+  0%,69%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.42,0,.23,1)}
+  96%,100%{transform:translate3d(var(--yo-rail),var(--yo-top),0)}
+}
+@keyframes yo-counter {
+  0%,69%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.42,0,.23,1)}
+  96%,100%{transform:translate3d(calc(-1 * var(--yo-rail)),calc(-1 * var(--yo-top)),0)}
+}
+@keyframes yo-clear {0%,71%{opacity:1}85%,100%{opacity:0}}
+@keyframes yo-roman {0%,25%{opacity:0;transform:translateX(-1em)}39%,100%{opacity:1;transform:none}}
+@keyframes yo-pin {0%,24%{opacity:0;transform:translateX(-2.4em) scaleX(.2)}34%,100%{opacity:1;transform:none}}
+@keyframes yo-ink {0%,26%{opacity:0;transform:translateY(.35em) rotate(2deg)}38%,100%{opacity:1;transform:none}}
+@keyframes yo-write {0%,36%{transform:translateX(-101%)}54%,100%{transform:none}}
+@keyframes yo-draw {0%,36%{transform:translateX(101%)}54%,100%{transform:none}}
+@keyframes yo-stamp {0%,48%{opacity:0;transform:scale(1.76) rotate(-20deg)}55%{opacity:1;transform:scale(.89) rotate(6deg)}59%,100%{opacity:1;transform:none}}
+@keyframes yo-greet {0%,42%{opacity:0;transform:translateY(.8em)}53%,100%{opacity:1;transform:none}}
+@keyframes yo-lens {0%,24%{transform:translate3d(-96%,0,0)}43%,100%{transform:translate3d(96%,0,0)}}
+@keyframes yo-lensring {0%,20%{opacity:0;transform:rotate(-124deg) scale(.87)}34%{opacity:.86;transform:rotate(32deg) scale(1.07)}49%,100%{opacity:0;transform:rotate(150deg) scale(1.23)}}
+@keyframes yo-echo {0%,31%{opacity:0;transform:scale(.06)}36%{opacity:.68}50%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes yo-glow {0%,22%{opacity:0;transform:scale(.5)}33%{opacity:.48;transform:scale(.93)}46%{opacity:.18;transform:scale(.8)}62%{opacity:.78;transform:scale(1.14)}78%,100%{opacity:0;transform:scale(.84)}}
+@keyframes yo-flash {0%,27%{opacity:0;transform:scale(.04) rotate(-20deg)}35%{opacity:1;transform:scale(.93) rotate(12deg)}43%{opacity:.48;transform:scale(.42) rotate(26deg)}50%,100%{opacity:0;transform:scale(.05) rotate(54deg)}}
+@keyframes yo-drift {0%{opacity:0;transform:scale(.45) translateY(7vh)}38%{opacity:.82}100%{opacity:0;transform:translate(var(--wind),-13vh) scale(1.15) rotate(42deg)}}
+@keyframes yo-fall {0%{opacity:0;transform:translateY(-18vh) rotate(-46deg)}38%{opacity:.8}100%{opacity:0;transform:translate(7vw,28vh) rotate(189deg)}}
+@keyframes yo-rain {0%{opacity:0;transform:translate(6vh,-25vh) rotate(14deg)}25%,70%{opacity:.55}100%{opacity:0;transform:translate(-12vh,48vh) rotate(14deg)}}
+@media(max-aspect-ratio:6/5) {
+  .yn-opening .yo-frame,.yn-opening[data-center=true] .yo-frame{inset:0 0 17%;mask-image:none}
+  .yn-opening .yo-shade{background:linear-gradient(0deg,var(--yo-base) 17%,color-mix(in srgb,var(--yo-base) 82%,transparent) 26%,transparent 58%);}
+  .yn-opening .yo-copy,.yn-opening[data-copy=right] .yo-copy {left:7%;right:auto;top:auto;bottom:8.5%;transform:none;max-width:88%}
+  .yn-opening .yo-name{font-size:min(9vw,8.4vh);}
+  .yn-opening .yo-flourish{width:min(48vw,45vh)}
+  .yn-opening .yo-greeting{font-size:clamp(14px,2.8vw,24px)}
+  .yn-opening .yo-skip,.yn-opening[data-copy=right] .yo-skip{left:auto;bottom:3%;right:5%;}
+}
+@media(prefers-reduced-motion:reduce){
+  .yn-opening *{animation:none!important}
+  .yn-opening :is(.yo-covers,.yo-seal,.yo-spark,.yo-reflection,.yo-air,.yo-radiance,.yo-halo,.yo-glow){display:none}
+}
+
+/* On a split desktop the chime on the far edge is cropped.
+   Catch the light on the flower ornament instead. */
+@media(max-aspect-ratio:3/2) {
+  .yn-opening[data-scene=glass] :is(.yo-spark,.yo-radiance) { left:79.9%;top:34.5%; }
+}

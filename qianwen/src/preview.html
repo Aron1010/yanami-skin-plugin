@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>八奈见主题 · 千问桌面版 离线试用</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--yn-canvas,#f4f6fa);color:var(--yn-ink,#162840);font:14px/1.6 -apple-system,"PingFang SC",sans-serif}
+main{max-width:880px;padding:20px 30px 36px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--yn-muted,#536981);margin-bottom:20px;font-size:12px;border-bottom:1px solid var(--ys-edge,#8793ab45);padding-bottom:12px}
+header b{color:var(--yn-ink,#162840);font-weight:600}
+@media(max-width:580px){main{padding:15px}header{align-items:flex-start;flex-direction:column;gap:4px}}
+__CSS__
+</style></head>
+<body><main><header><b>千问桌面版　/　离线试用</b><span>使用缩略图预览，设置仅保存在此浏览器中。</span></header>
+<div data-yn-studio></div></main>
+<script>
+'use strict';
+__CORE__
+const {catalog,images}=__PAYLOAD__;
+const model=createModel(catalog);
+const prefKey='yanami.preview.qw.v2';
+let initial;
+try{initial=localStorage.getItem(prefKey)}catch{}
+const store=createStore(model,initial,async text=>{
+  try{localStorage.setItem(prefKey,text)}catch{document.querySelector('header span').textContent='当前浏览器未开放存储，设置仅在本页生效。'}
+  return true;
+});
+function sync(){
+  const s=store.view;
+  document.body.removeAttribute('style');
+  if(s.row){
+    document.body.style.colorScheme=s.row.appearance;
+    for(const [k,v] of Object.entries(s.row.tokens))if(k.startsWith('--yn-'))document.body.style.setProperty(k,v);
+  }
+}
+sync();store.subscribe(kind=>{if(kind!=='drag')sync()});
+const opening=createOpening(store,key=>images[key]);
+mountStudio(document.querySelector('[data-yn-studio]'),store,key=>images[key],opening);
+if(location.hash==='#opening')opening.play();
+window.addEventListener('pagehide',()=>store.flush());
+</script></body></html>

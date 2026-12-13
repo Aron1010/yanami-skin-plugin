@@ -1,0 +1,31 @@
+.yn-opening .ya-rig,.yn-opening .ya-head {position:absolute;inset:0;pointer-events:none;}
+.yn-opening .ya-rig {animation:ya-cut var(--yo-run) linear both;}
+.yn-opening .ya-head {animation:ya-neck var(--yo-run) ease-in-out both;will-change:transform;}
+.yn-opening .ya-slot {overflow:hidden;contain:strict;}
+.yn-opening .ya-rig canvas {display:block;margin:0;padding:0;max-width:none;max-height:none;}
+.yn-opening .ya-slot canvas {position:absolute;left:0;top:0;width:100%;will-change:transform;}
+.yn-opening .ya-blink {animation:ya-blink var(--yo-run) steps(8,end) both;}
+.yn-opening .ya-jaw {animation:ya-jaw var(--yo-run) steps(12,end) both;}
+.yn-opening .ya-cheek {border-radius:50%;background:radial-gradient(ellipse,#f0585a81 0%,#f771794c 36%,transparent 72%);animation:ya-blush var(--yo-run) ease both;}
+@keyframes ya-cut {0%,73%{opacity:1}79%,100%{opacity:0}}
+@keyframes ya-neck {
+  0%,23% {transform:translate3d(0,0,0) rotate(0)}
+  34% {transform:translate3d(0,var(--ya-lift),0) rotate(var(--ya-lean))}
+  43% {transform:translate3d(0,var(--ya-sink),0) rotate(0)}
+  57% {transform:translate3d(var(--ya-shift),var(--ya-lift),0) rotate(var(--ya-tilt))}
+  66% {transform:translate3d(var(--ya-shift),0,0) rotate(var(--ya-rest))}
+  78%,100% {transform:translate3d(0,0,0) rotate(0)}
+}
+@keyframes ya-blink {
+  0%,38.5%{transform:translateY(0)}
+  40.5%,42.2%{transform:translateY(var(--ya-last))}
+  45.4%,56%{transform:translateY(0)}
+  59%,63.5%{transform:translateY(var(--ya-last))}
+  67.8%,100%{transform:translateY(0)}
+}
+@keyframes ya-jaw {
+  0%,42%{transform:translateY(0)}
+  55%,100%{transform:translateY(var(--ya-last))}
+}
+@keyframes ya-blush {0%,40%{opacity:0}57%{opacity:.72}72%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.yn-opening .ya-rig{display:none}}

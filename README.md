@@ -1,15 +1,22 @@
 # 八奈见杏菜 · macOS 桌面皮肤
 
-| 应用 | 安装包 | 使用说明 | 预览 |
+选择你使用的桌面应用，下载对应发布页中以 `Yanami-Studio-` 开头的 ZIP 安装包，完整解压后按说明安装。三个版本可以分别安装和停用。
+
+| 应用 | 下载与校验 | 使用说明 | 效果预览 |
 | --- | --- | --- | --- |
+| DeepSeek Harness | [4.3.0](https://github.com/Aron1010/yanami-skin-plugin/releases/tag/deepseek-v4.3.0) | [安装、升级与还原](deepseek/README.md) | [主题画廊](deepseek/实拍/02-主题画廊.png) |
+| 千问 | [4.0.0](https://github.com/Aron1010/yanami-skin-plugin/releases/tag/qianwen-v4.0.0) | [安装、切换与停用](qianwen/README.md) | [主题画廊](qianwen/预览/主题画廊.jpg) |
 | Codex | [3.0.2](https://github.com/Aron1010/yanami-skin-plugin/releases/tag/codex-v3.0.2) | [安装、切换与停用](codex/README.md) | [十套对话页](codex/预览/十套对话对照.jpg) |
-| DeepSeek Harness | [1.0.0](https://github.com/Aron1010/yanami-skin-plugin/releases/tag/v1.0.0) | [安装与切换](#安装与切换macos) | [十套桌面](十套桌面实拍.jpg) |
 
-Codex 版在 `codex/` 目录中，适用于 Apple 芯片 Mac。启用后，每次冷启动会自动重开一次，通过本机调试管道加载主题。切换主题即时生效。下方说明适用于 DeepSeek Harness。
+- **DeepSeek Harness** 使用应用内插件。退出应用后运行 `deepseek/` 中的「打开主题管理器.command」，安装后前往「更多 → 设置 → 主题皮肤」。
+- **千问和 Codex** 适用于 Apple 芯片 Mac。启用后点原图标启动，每次冷启动会自动重开一次，通过具备页面读写能力的本机调试管道加载样式。按 ⌥⇧S 可打开主题管理器，切换主题无需重启。
 
----
+> 仓库根目录的「安装桌面皮肤.command」和「还原桌面皮肤.command」仅适用于 DeepSeek 旧版 1.0.0。新版请使用上表中的安装包。
 
-# 八奈见杏菜 · DeepSeek Harness 桌面皮肤 (`v1.0.0`)
+<details>
+<summary>DeepSeek Harness 1.0.0 历史版本说明与实拍</summary>
+
+## DeepSeek Harness 桌面皮肤 1.0.0
 
 为 macOS 版 **DeepSeek Harness** 打造的原生 Cordis 外观插件：内置独立 **「设置 → 主题皮肤」** 双列可视化画廊，包含 **10 套八奈见杏菜 4K 定制主题**（5 暗、5 浅）与 **1 个 DeepSeek 宿主原版** 一键切回入口。
 
@@ -43,7 +50,7 @@ Codex 版在 `codex/` 目录中，适用于 Apple 芯片 Mac。启用后，每�
 ## 安装与切换（macOS）
 
 1. 先在本机至少启动一次 **DeepSeek Harness**，让应用初始化桌面配置目录。
-2. 前往本仓库 [Releases](https://github.com/Aron1010/yanami-skin-plugin/releases) 下载 `v1.0.0` 发布包并解压（或直接 `git clone` 本仓库）。
+2. 前往本仓库 [Releases](https://github.com/Aron1010/yanami-skin-plugin/releases/tag/v1.0.0) 下载 `v1.0.0` 发布包并解压（或直接 `git clone` 本仓库）。
 3. 双击 **`安装桌面皮肤.command`**，等待终端提示安装完成并按回车关闭。
 4. 按 `⌘Q` 完全退出并重新打开 DeepSeek Harness。
 5. 点击左下角 **更多 → 设置 → 主题皮肤**，点击任意皮肤卡片即可无刷新即时切换；点击底部通栏 **11 DeepSeek 原版** 可随时切回官方原生外观（沿用「通用设置 → 外观」的浅色/深色/跟随系统）。
@@ -94,3 +101,5 @@ python3 manage.py restore            # 还原至安装前配置
 ## 兼容性与验证
 
 - 已在 macOS **DeepSeek Harness 0.2.2-rc.5** 独立隔离配置中实测：覆盖 2×5 双列画廊、底部通栏原版卡、浅色/暗色选中态高对比度、分屏窄窗单列响应式、键盘无障碍切换、重启持久化记忆以及无损回滚校验。
+
+</details>
